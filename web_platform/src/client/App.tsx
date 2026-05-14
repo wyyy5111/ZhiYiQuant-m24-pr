@@ -34,6 +34,7 @@ import {
   Workflow
 } from 'lucide-react';
 import type { DesktopManifest, EcosystemAsset, EcosystemOverview, ForumPost, ResourceItem, RiskLevel } from '../shared/types';
+import { seedAssets, seedForumPosts, seedOverview, seedResources } from '../server/data';
 
 type Section = 'overview' | 'market' | 'forum' | 'resources' | 'bridge';
 
@@ -114,11 +115,199 @@ const assetTypes = ['all', 'strategy', 'indicator', 'template', 'dataset', 'conn
 const risks = ['all', 'low', 'medium', 'high', 'experimental'];
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, init);
-  if (!response.ok) {
-    throw new Error(`API ${path} failed: ${response.status}`);
+  try {
+    const response = await fetch(path, init);
+    if (!response.ok) {
+      throw new Error(`API ${path} failed: ${response.status}`);
+    }
+    return response.json() as Promise<T>;
+  } catch (error) {
+    if (window.location.hostname.endsWith('github.io')) {
+      return staticApi<T>(path, init);
+    }
+    throw error;
   }
-  return response.json() as Promise<T>;
+}
+
+const staticKeys = {
+  assets: 'zyq-static-assets',
+  posts: 'zyq-static-posts',
+  resources: 'zyq-static-resources'
+};
+
+function readStatic<T>(key: string, fallback: T) {
+  const raw = localStorage.getItem(key);
+  return raw ? (JSON.parse(raw) as T) : fallback;
+}
+
+function writeStatic<T>(key: string, value: T) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function withScore(asset: EcosystemAsset): EcosystemAsset {
+  const auditBoost = asset.auditStatus === 'verified' ? 18 : asset.auditStatus === 'reviewing' ? 8 : 4;
+  const score = Math.round(Math.min(100, 46 + asset.metrics.sharpe * 13 + asset.metrics.annualReturn * 60 - asset.metrics.maxDrawdown * 35 + auditBoost));
+  return {
+    ...asset,
+    qualityScore: asset.qualityScore ?? score,
+    installDeepLink: buildStaticDeepLink(asset)
+  };
+}
+
+function buildStaticManifest(asset: EcosystemAsset): DesktopManifest {
+  const checksum = btoa(`${asset.id}:${asset.version}:${asset.files.join('|')}`).replace(/=+$/g, '').slice(0, 40);
+  return {
+    schema: 'zyq-asset-manifest-v1',
+    assetId: asset.id,
+    title: asset.title,
+    type: asset.type,
+    version: asset.version,
+    desktopMinVersion: asset.compatibility.desktopMinVersion,
+    engine: asset.compatibility.engine,
+    files: asset.files,
+    checksum,
+    issuedAt: new Date().toISOString(),
+    permissions: asset.type === 'strategy' ? ['read-market-data', 'write-local-asset-library', 'run-local-backtest'] : ['read-market-data', 'write-local-asset-library']
+  };
+}
+
+function buildStaticDeepLink(asset: EcosystemAsset) {
+  const manifest = buildStaticManifest(asset);
+  const params = new URLSearchParams({
+    assetId: asset.id,
+    version: asset.version,
+    checksum: manifest.checksum
+  });
+  return `zhiyiquant://asset/install?${params.toString()}`;
+}
+
+function staticApi<T>(path: string, init?: RequestInit): Promise<T> {
+  const url = new URL(path, window.location.origin);
+  const method = init?.method ?? 'GET';
+  const assets = readStatic<EcosystemAsset[]>(staticKeys.assets, seedAssets);
+  const posts = readStatic<ForumPost[]>(staticKeys.posts, seedForumPosts);
+  const resources = readStatic<ResourceItem[]>(staticKeys.resources, seedResources);
+
+  if (url.pathname === '/api/overview') {
+    return Promise.resolve({
+      ...seedOverview,
+      assets: assets.length,
+      verifiedAssets: assets.filter((asset) => asset.auditStatus === 'verified').length,
+      forumPosts: posts.length,
+      resources: resources.length
+    } as T);
+  }
+
+  if (url.pathname === '/api/assets' && method === 'GET') {
+    const q = (url.searchParams.get('q') ?? '').trim().toLowerCase();
+    const type = url.searchParams.get('type') ?? 'all';
+    const market = url.searchParams.get('market') ?? 'all';
+    const risk = url.searchParams.get('risk') ?? 'all';
+    const items = assets
+      .map(withScore)
+      .filter((asset) => {
+        const matchesQuery =
+          !q || [asset.title, asset.summary, asset.author, ...asset.tags, ...asset.markets].some((value) => value.toLowerCase().includes(q));
+        const matchesType = type === 'all' || asset.type === type;
+        const matchesMarket = market === 'all' || asset.markets.includes(market);
+        const matchesRisk = risk === 'all' || asset.riskLevel === risk;
+        return matchesQuery && matchesType && matchesMarket && matchesRisk;
+      })
+      .sort((left, right) => (right.qualityScore ?? 0) - (left.qualityScore ?? 0));
+    return Promise.resolve({ items } as T);
+  }
+
+  if (url.pathname === '/api/assets' && method === 'POST') {
+    const payload = JSON.parse(String(init?.body ?? '{}')) as Pick<EcosystemAsset, 'title' | 'summary' | 'type' | 'author' | 'tags' | 'markets' | 'riskLevel' | 'readme'>;
+    const now = new Date().toISOString();
+    const asset: EcosystemAsset = {
+      id: `asset-${Date.now().toString(36)}`,
+      ...payload,
+      authorLevel: 'community',
+      version: '0.1.0',
+      license: 'Community Review',
+      auditStatus: 'reviewing',
+      compatibility: {
+        desktopMinVersion: '1.0.4',
+        protocol: 'zyq-asset-v1',
+        engine: payload.type === 'indicator' ? 'indicator-plot' : payload.type === 'template' ? 'research-template' : payload.type === 'dataset' || payload.type === 'connector' ? 'data-adapter' : 'python-signal-provider',
+        requires: payload.type === 'strategy' ? ['pandas', 'numpy'] : []
+      },
+      metrics: { annualReturn: 0, maxDrawdown: 0, sharpe: 0, winRate: 0, profitFactor: 0, sampleTrades: 0 },
+      downloads: 0,
+      favorites: 0,
+      discussionCount: 0,
+      createdAt: now,
+      updatedAt: now,
+      files: ['manifest.json', 'README.md']
+    };
+    writeStatic(staticKeys.assets, [asset, ...assets]);
+    return Promise.resolve({ item: asset } as T);
+  }
+
+  const assetInstallMatch = url.pathname.match(/^\/api\/assets\/([^/]+)\/install-intent$/);
+  if (assetInstallMatch && method === 'POST') {
+    const asset = assets.find((item) => item.id === assetInstallMatch[1]);
+    if (!asset) {
+      throw new Error('asset not found');
+    }
+    const nextAssets = assets.map((item) => (item.id === asset.id ? { ...item, downloads: item.downloads + 1 } : item));
+    writeStatic(staticKeys.assets, nextAssets);
+    const manifest = buildStaticManifest(asset);
+    return Promise.resolve({ manifest, deepLink: buildStaticDeepLink(asset), nextStep: '客户端收到安装链接后展示权限和 checksum，由用户确认导入本地资产库。' } as T);
+  }
+
+  const assetExportMatch = url.pathname.match(/^\/api\/assets\/([^/]+)\/export$/);
+  if (assetExportMatch) {
+    const asset = assets.find((item) => item.id === assetExportMatch[1]);
+    if (!asset) {
+      throw new Error('asset not found');
+    }
+    return Promise.resolve({ manifest: buildStaticManifest(asset), asset, readme: `# ${asset.title}\n\n${asset.readme}\n`, sampleFiles: asset.files } as T);
+  }
+
+  if (url.pathname === '/api/forum' && method === 'GET') {
+    return Promise.resolve({ items: [...posts].sort((left, right) => right.heat - left.heat) } as T);
+  }
+
+  if (url.pathname === '/api/forum' && method === 'POST') {
+    const payload = JSON.parse(String(init?.body ?? '{}')) as Pick<ForumPost, 'title' | 'author' | 'channel' | 'tags' | 'excerpt'>;
+    const post: ForumPost = { id: `post-${Date.now().toString(36)}`, ...payload, replies: 0, views: 0, heat: 12, solved: false, createdAt: new Date().toISOString() };
+    writeStatic(staticKeys.posts, [post, ...posts]);
+    return Promise.resolve({ item: post } as T);
+  }
+
+  if (url.pathname === '/api/resources') {
+    return Promise.resolve({ items: [...resources].sort((left, right) => right.downloads - left.downloads) } as T);
+  }
+
+  const resourceDownloadMatch = url.pathname.match(/^\/api\/resources\/([^/]+)\/download$/);
+  if (resourceDownloadMatch) {
+    const resource = resources.find((item) => item.id === resourceDownloadMatch[1]);
+    if (!resource) {
+      throw new Error('resource not found');
+    }
+    writeStatic(
+      staticKeys.resources,
+      resources.map((item) => (item.id === resource.id ? { ...item, downloads: item.downloads + 1 } : item))
+    );
+    return Promise.resolve({ filename: `${resource.id}.md`, content: `# ${resource.title}\n\n${resource.summary}\n` } as T);
+  }
+
+  if (url.pathname === '/api/desktop/handshake' && method === 'POST') {
+    const payload = JSON.parse(String(init?.body ?? '{}')) as { installedAssetIds?: string[] };
+    const recommendedUpdates = assets.map(withScore).filter((asset) => !(payload.installedAssetIds ?? []).includes(asset.id)).slice(0, 3);
+    return Promise.resolve({
+      compatible: true,
+      protocol: 'zyq-asset-v1',
+      deviceId: 'github-pages-client',
+      recommendedUpdates,
+      blocked: [],
+      privacyBoundary: ['不上传 API Key', '不上传实盘持仓', '不上传本地策略源码，除非用户主动发布资产包']
+    } as T);
+  }
+
+  throw new Error(`Static API route not implemented: ${method} ${url.pathname}`);
 }
 
 function formatPercent(value: number) {
