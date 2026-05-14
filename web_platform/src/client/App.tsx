@@ -113,6 +113,8 @@ const statusLabel = {
 const markets = ['all', 'A股', 'Crypto', 'ETF', '美股', '期货', '外汇'];
 const assetTypes = ['all', 'strategy', 'indicator', 'template', 'dataset', 'connector'];
 const risks = ['all', 'low', 'medium', 'high', 'experimental'];
+const pageBase = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
+const publicAsset = (fileName: string) => `${pageBase}${fileName}`;
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   try {
@@ -489,7 +491,7 @@ export default function App() {
     <main className="site-shell">
       <header className="site-header">
         <button className="brand-lockup" type="button" onClick={() => setActiveSection('overview')}>
-          <img src="/brand-mark.png" alt="智弈量化" />
+          <img src={publicAsset('brand-mark.png')} alt="智弈量化" />
           <span>
             <strong>智弈量化</strong>
             <small>生态平台</small>
