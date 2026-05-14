@@ -13,6 +13,9 @@ on:
       - "web_platform/**"
       - ".github/workflows/web-platform-ci.yml"
 
+permissions:
+  contents: read
+
 jobs:
   web-platform:
     name: Typecheck, test and build
