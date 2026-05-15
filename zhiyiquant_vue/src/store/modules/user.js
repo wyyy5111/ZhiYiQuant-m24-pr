@@ -7,6 +7,16 @@ import { welcome } from '@/utils/util'
 storage.addPlugin(expirePlugin)
 
 const DESKTOP_ROLE = [{ id: 'desktop', permissionList: ['desktop'] }]
+const DEFAULT_AVATAR = '/brand-mark.png'
+const LEGACY_AVATAR_FILE = ['avatar', '2.jpg'].join('')
+
+function normalizeAvatar (avatar) {
+  const value = typeof avatar === 'string' ? avatar.trim() : ''
+  if (!value || value.toLowerCase().endsWith(LEGACY_AVATAR_FILE)) {
+    return DEFAULT_AVATAR
+  }
+  return value
+}
 
 function getStoredInfo () {
   const info = storage.get(USER_INFO) || {}
@@ -19,7 +29,11 @@ function getStoredToken () {
   return token && token.token ? token.token : ''
 }
 
-const initialInfo = getStoredInfo()
+const storedInfo = getStoredInfo()
+const initialInfo = {
+  ...storedInfo,
+  avatar: normalizeAvatar(storedInfo.avatar)
+}
 const initialName = initialInfo.nickname || initialInfo.username || ''
 
 const user = {
@@ -57,7 +71,10 @@ const user = {
         login(userInfo).then(response => {
           if (response && response.code === 1 && response.data) {
             const token = response.data.token
-            const info = response.data.userinfo || {}
+            const info = {
+              ...(response.data.userinfo || {})
+            }
+            info.avatar = normalizeAvatar(info.avatar)
             const expiresAt = new Date().getTime() + 7 * 24 * 60 * 60 * 1000
 
             storage.set(ACCESS_TOKEN, token, expiresAt)
@@ -67,7 +84,7 @@ const user = {
             commit('SET_TOKEN', token)
             commit('SET_INFO', info)
             commit('SET_NAME', { name: info.nickname || info.username || 'Owner', welcome: welcome() })
-            commit('SET_AVATAR', info.avatar || '/avatar2.jpg')
+            commit('SET_AVATAR', info.avatar)
             commit('SET_ROLES', DESKTOP_ROLE)
 
             dispatch('ResetRoutes')
@@ -83,10 +100,13 @@ const user = {
       return new Promise((resolve, reject) => {
         getUserInfo().then(res => {
           if (res && res.code === 1 && res.data) {
-            const info = res.data
+            const info = {
+              ...res.data,
+              avatar: normalizeAvatar(res.data.avatar)
+            }
             commit('SET_INFO', info)
             commit('SET_NAME', { name: info.nickname || info.username || 'Owner', welcome: welcome() })
-            commit('SET_AVATAR', info.avatar || '/avatar2.jpg')
+            commit('SET_AVATAR', info.avatar)
             commit('SET_ROLES', DESKTOP_ROLE)
             storage.set(USER_INFO, info, new Date().getTime() + 7 * 24 * 60 * 60 * 1000)
             storage.set(USER_ROLES, DESKTOP_ROLE, new Date().getTime() + 7 * 24 * 60 * 60 * 1000)

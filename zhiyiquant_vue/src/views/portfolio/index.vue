@@ -190,7 +190,7 @@
                     <a-tag :color="getMarketColor(pos.market)" size="small">{{ getMarketName(pos.market) }}</a-tag>
                     <span class="symbol">{{ pos.symbol }}</span>
                     <span class="name">{{ pos.name }}</span>
-                    <a-tag v-if="pos.group_name" size="small" color="blue" style="margin-left: 4px;">
+                    <a-tag v-if="pos.group_name" size="small" color="orange" style="margin-left: 4px;">
                       <a-icon type="folder" /> {{ pos.group_name }}
                     </a-tag>
                   </div>
@@ -341,7 +341,7 @@
                   <template slot="header">
                     <div class="group-header">
                       <span class="group-name">
-                        <a-icon type="folder" style="margin-right: 8px; color: #1890ff;" />
+                        <a-icon type="folder" style="margin-right: 8px; color: #E23D3D;" />
                         {{ group.name }}
                       </span>
                       <span class="group-stats">
@@ -610,9 +610,9 @@
               :value="symbolSearchKeyword.toUpperCase()"
             >
               <div class="symbol-option manual-input">
-                <a-icon type="edit" style="margin-right: 6px; color: #1890ff;" />
+                <a-icon type="edit" style="margin-right: 6px; color: #E23D3D;" />
                 <span>{{ $t('portfolio.form.useAsSymbol') }} </span>
-                <strong style="color: #1890ff;">{{ symbolSearchKeyword.toUpperCase() }}</strong>
+                <strong style="color: #E23D3D;">{{ symbolSearchKeyword.toUpperCase() }}</strong>
                 <span> {{ $t('portfolio.form.asSymbolCode') }}</span>
               </div>
             </a-select-option>
@@ -723,19 +723,19 @@
             v-decorator="['alert_type', { initialValue: 'price_above', rules: [{ required: true }] }]"
           >
             <a-select-option value="price_above">
-              <a-icon type="rise" style="color: #52c41a; margin-right: 6px;" />
+              <a-icon type="rise" style="color: #E23D3D; margin-right: 6px;" />
               {{ $t('portfolio.alerts.priceAbove') }}
             </a-select-option>
             <a-select-option value="price_below">
-              <a-icon type="fall" style="color: #f5222d; margin-right: 6px;" />
+              <a-icon type="fall" style="color: #0F9F6E; margin-right: 6px;" />
               {{ $t('portfolio.alerts.priceBelow') }}
             </a-select-option>
             <a-select-option value="pnl_above">
-              <a-icon type="dollar" style="color: #52c41a; margin-right: 6px;" />
+              <a-icon type="dollar" style="color: #E23D3D; margin-right: 6px;" />
               {{ $t('portfolio.alerts.pnlAbove') }}
             </a-select-option>
             <a-select-option value="pnl_below">
-              <a-icon type="dollar" style="color: #f5222d; margin-right: 6px;" />
+              <a-icon type="dollar" style="color: #0F9F6E; margin-right: 6px;" />
               {{ $t('portfolio.alerts.pnlBelow') }}
             </a-select-option>
           </a-select>
@@ -1853,7 +1853,7 @@ export default {
         'Crypto': 'purple',
         'Forex': 'gold',
         'Futures': 'cyan',
-        'AShare': 'blue',
+        'AShare': 'orange',
         'HShare': 'orange'
       }
       return colors[market] || 'default'
@@ -1911,10 +1911,10 @@ export default {
 <style lang="less" scoped>
 @import '~ant-design-vue/es/style/themes/default.less';
 
-@green: #10b981;
-@red: #ef4444;
-@blue: #3b82f6;
-@purple: #8b5cf6;
+@green: #E23D3D;
+@red: #0F9F6E;
+@blue: #E23D3D;
+@purple: #0F9F6E;
 
 .portfolio-container {
   padding: 20px;
@@ -1935,15 +1935,15 @@ export default {
       // 暗色模式总市值卡片
       &.total-value {
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-        border: 1px solid rgba(59, 130, 246, 0.3);
+        border: 1px solid rgba(226, 61, 61, 0.3);
 
-        .card-icon { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+        .card-icon { background: rgba(226, 61, 61, 0.2); color: #FF7A70; }
         .card-label { color: rgba(255, 255, 255, 0.7); }
         .card-value { color: #fff; }
         .card-sub {
           color: rgba(255, 255, 255, 0.6);
-          .positive { color: #34d399; }
-          .negative { color: #f87171; }
+          .positive { color: #ff7a70; }
+          .negative { color: #5ad39f; }
         }
       }
 
@@ -2084,7 +2084,7 @@ export default {
 
   // 总市值卡片 - 鲜艳渐变风格
   &.total-value {
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    background: linear-gradient(135deg, #6366f1 0%, #0F9F6E 50%, #a855f7 100%);
     border: none;
     position: relative;
     overflow: hidden;
@@ -2186,20 +2186,20 @@ export default {
     align-items: center;
     justify-content: center;
     font-size: 24px;
-    background: rgba(59, 130, 246, 0.1);
+    background: rgba(226, 61, 61, 0.1);
     color: @blue;
 
-    &.cost { background: rgba(139, 92, 246, 0.1); color: @purple; }
-    &.profit { background: rgba(16, 185, 129, 0.1); color: @green; }
-    &.loss { background: rgba(239, 68, 68, 0.1); color: @red; }
-    &.positions { background: rgba(6, 182, 212, 0.1); color: #06b6d4; }
+    &.cost { background: rgba(15, 159, 110, 0.10); color: @purple; }
+    &.profit { background: rgba(226, 61, 61, 0.1); color: @green; }
+    &.loss { background: rgba(15, 159, 110, 0.1); color: @red; }
+    &.positions { background: rgba(15, 159, 110, 0.10); color: #06b6d4; }
     &.today { background: rgba(251, 191, 36, 0.1); color: #f59e0b; }
-    &.best { background: rgba(16, 185, 129, 0.1); color: @green; }
-    &.worst { background: rgba(239, 68, 68, 0.1); color: @red; }
+    &.best { background: rgba(226, 61, 61, 0.1); color: @green; }
+    &.worst { background: rgba(15, 159, 110, 0.1); color: @red; }
     &.sync {
-      background: rgba(59, 130, 246, 0.1);
+      background: rgba(226, 61, 61, 0.1);
       color: @blue;
-      &.syncing { color: #1890ff; }
+      &.syncing { color: #E23D3D; }
     }
   }
 
@@ -2510,13 +2510,13 @@ export default {
     }
 
     .scope-selected {
-      color: #1890ff;
+      color: #E23D3D;
       cursor: help;
-      border-bottom: 1px dashed #1890ff;
+      border-bottom: 1px dashed #E23D3D;
     }
 
     .scope-all {
-      color: #52c41a;
+      color: #0F9F6E;
     }
   }
 
@@ -2691,7 +2691,7 @@ export default {
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    background: linear-gradient(135deg, #e6f7ff 0%, #f0f5ff 100%);
+    background: linear-gradient(135deg, #FFECEC 0%, #f0f5ff 100%);
     border-radius: 6px;
     font-size: 13px;
 
@@ -2701,7 +2701,7 @@ export default {
 
     .price {
       font-weight: 600;
-      color: #1890ff;
+      color: #E23D3D;
       font-size: 14px;
     }
   }
@@ -2763,7 +2763,7 @@ export default {
     transition: background 0.2s;
 
     &:hover {
-      background: rgba(24, 144, 255, 0.05);
+      background: rgba(226, 61, 61, 0.05);
     }
 
     &:last-child {
@@ -2863,7 +2863,7 @@ export default {
   }
 
   .position-checkbox-item:hover {
-    background: rgba(24, 144, 255, 0.1);
+    background: rgba(226, 61, 61, 0.1);
   }
 
   .position-checkbox-label {
@@ -2877,14 +2877,14 @@ export default {
 
   .alert-symbol-info {
     .current-price-info {
-      background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(114, 46, 209, 0.1) 100%);
+      background: linear-gradient(135deg, rgba(226, 61, 61, 0.15) 0%, rgba(114, 46, 209, 0.1) 100%);
 
       .label {
         color: rgba(255, 255, 255, 0.65);
       }
 
       .price {
-        color: #40a9ff;
+        color: #0F9F6E;
       }
     }
   }
@@ -3246,20 +3246,26 @@ export default {
   }
 
   .summary-section {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px;
+    overflow: visible !important;
+
+    .summary-card.total-value {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      justify-self: stretch !important;
+    }
 
     &.secondary {
-      // 超小屏幕下第二行改为滚动
-      display: flex;
-      overflow-x: auto;
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      overflow: visible !important;
       padding-bottom: 8px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      &::-webkit-scrollbar { display: none; }
 
       .summary-card.mini {
-        flex-shrink: 0;
-        min-width: 140px;
+        min-width: 0 !important;
+        width: 100% !important;
       }
     }
   }

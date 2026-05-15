@@ -30,7 +30,7 @@
                     size="small"
                     @click="handleVerifyCode"
                     :loading="verifying"
-                    style="padding: 0 8px; color: #52c41a; font-weight: bold;"
+                    style="padding: 0 8px; color: #0F9F6E; font-weight: bold;"
                   >
                     <a-icon type="check-circle" />
                     {{ $t('dashboard.indicator.editor.verifyCode') }}
@@ -434,7 +434,7 @@ export default {
             width: 600,
             content: (h) => {
               return h('div', [
-                h('p', { style: { fontWeight: 'bold', color: '#ff4d4f' } }, res.msg),
+                h('p', { style: { fontWeight: 'bold', color: '#E23D3D' } }, res.msg),
                 errorData.details ? h('pre', {
                   style: {
                     background: '#f5f5f5',
@@ -799,7 +799,7 @@ export default {
     .remove-icon {
       cursor: pointer;
       color: #999;
-      &:hover { color: #ff4d4f; }
+      &:hover { color: #E23D3D; }
     }
   }
 
@@ -882,7 +882,7 @@ export default {
         display: inline-block;
         width: 4px;
         height: 14px;
-        background: #1890ff;
+        background: #E23D3D;
         border-radius: 2px;
       }
     }
@@ -893,11 +893,11 @@ export default {
       gap: 8px;
 
       :deep(.ant-btn-link) {
-        color: #1890ff;
+        color: #E23D3D;
         padding: 0 8px;
 
         &:hover {
-          color: #40a9ff;
+          color: #0F9F6E;
         }
       }
     }
@@ -917,12 +917,12 @@ export default {
   transition: all 0.3s ease;
 
   &:hover {
-    border-color: #40a9ff;
+    border-color: #0F9F6E;
   }
 
   &:focus-within {
-    border-color: #1890ff;
-    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    border-color: #E23D3D;
+    box-shadow: 0 0 0 2px rgba(226, 61, 61, 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.05);
   }
 
   :deep(.CodeMirror) {
@@ -974,11 +974,11 @@ export default {
   }
 
   :deep(.CodeMirror-cursor) {
-    border-left: 2px solid #1890ff;
+    border-left: 2px solid #E23D3D;
   }
 
   :deep(.CodeMirror-selected) {
-    background: #e6f7ff;
+    background: #FFECEC;
   }
 }
 
@@ -1037,18 +1037,18 @@ export default {
 
     &:not(.ant-btn-primary) {
       &:hover {
-        border-color: #40a9ff;
-        color: #40a9ff;
+        border-color: #0F9F6E;
+        color: #0F9F6E;
         transform: translateY(-1px);
-        box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+        box-shadow: 0 2px 8px rgba(226, 61, 61, 0.2);
       }
     }
 
     &.ant-btn-primary {
-      box-shadow: 0 2px 4px rgba(24, 144, 255, 0.3);
+      box-shadow: 0 2px 4px rgba(226, 61, 61, 0.3);
 
       &:hover {
-        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.4);
+        box-shadow: 0 4px 12px rgba(226, 61, 61, 0.4);
         transform: translateY(-1px);
       }
     }

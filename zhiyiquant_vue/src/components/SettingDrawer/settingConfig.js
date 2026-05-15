@@ -7,28 +7,28 @@ import i18n from '@/locales'
 const getColorList = () => {
   return [
     {
-      key: i18n.t('app.setting.themecolor.dust'), color: '#F5222D'
+      key: '行情红', color: '#E23D3D'
     },
     {
-      key: i18n.t('app.setting.themecolor.volcano'), color: '#FA541C'
+      key: '上涨红', color: '#FF5B55'
     },
     {
-      key: i18n.t('app.setting.themecolor.sunset'), color: '#FAAD14'
+      key: '深盘红', color: '#A51D2A'
     },
     {
-      key: i18n.t('app.setting.themecolor.cyan'), color: '#13C2C2'
+      key: '下跌绿', color: '#0F9F6E'
     },
     {
-      key: i18n.t('app.setting.themecolor.green'), color: '#52C41A'
+      key: '盘口绿', color: '#16A873'
     },
     {
-      key: i18n.t('app.setting.themecolor.daybreak'), color: '#1890FF'
+      key: '风控橙', color: '#F59E0B'
     },
     {
-      key: i18n.t('app.setting.themecolor.geekblue'), color: '#2F54EB'
+      key: '盘口灰', color: '#475569'
     },
     {
-      key: i18n.t('app.setting.themecolor.purple'), color: '#722ED1'
+      key: '夜盘黑', color: '#111827'
     }
   ]
 }

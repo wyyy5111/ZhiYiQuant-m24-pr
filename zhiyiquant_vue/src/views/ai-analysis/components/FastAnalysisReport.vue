@@ -13,7 +13,7 @@
           <a-progress
             :percent="progressPercent"
             :showInfo="false"
-            strokeColor="#1890ff"
+            strokeColor="#E23D3D"
             :strokeWidth="8"
           />
           <span class="progress-text">{{ progressPercent }}%</span>
@@ -237,7 +237,7 @@
       <div class="analysis-details">
         <div class="detail-section reasons">
           <div class="section-title">
-            <a-icon type="bulb" theme="twoTone" twoToneColor="#52c41a" />
+            <a-icon type="bulb" theme="twoTone" twoToneColor="#0F9F6E" />
             <span>{{ $t('fastAnalysis.keyReasons') }}</span>
           </div>
           <ul class="detail-list">
@@ -415,8 +415,8 @@ export default {
     },
     confidenceColor () {
       const c = this.result?.confidence || 50
-      if (c >= 70) return '#52c41a'
-      if (c >= 50) return '#1890ff'
+      if (c >= 70) return '#0F9F6E'
+      if (c >= 50) return '#E23D3D'
       return '#faad14'
     }
   },
@@ -463,14 +463,14 @@ export default {
       return num.toFixed(decimals)
     },
     getScoreColor (score) {
-      if (score >= 70) return '#52c41a'
-      if (score >= 50) return '#1890ff'
+      if (score >= 70) return '#0F9F6E'
+      if (score >= 50) return '#E23D3D'
       if (score >= 30) return '#faad14'
-      return '#ff4d4f'
+      return '#E23D3D'
     },
     getScoreTagColor (score) {
       if (score >= 70) return 'green'
-      if (score >= 50) return 'blue'
+      if (score >= 50) return 'orange'
       if (score >= 30) return 'orange'
       return 'red'
     },
@@ -606,7 +606,7 @@ export default {
 
         .loading-icon-pro {
           font-size: 28px;
-          color: #1890ff;
+          color: #E23D3D;
         }
 
         .loading-title {
@@ -626,7 +626,7 @@ export default {
           top: -24px;
           font-size: 14px;
           font-weight: 600;
-          color: #1890ff;
+          color: #E23D3D;
         }
       }
 
@@ -639,7 +639,7 @@ export default {
         background: #f0f5ff;
         border-radius: 8px;
         margin-bottom: 24px;
-        color: #1890ff;
+        color: #E23D3D;
         font-size: 14px;
         font-weight: 500;
 
@@ -673,21 +673,21 @@ export default {
           .step-text { flex: 1; }
 
           .step-check {
-            color: #52c41a;
+            color: #0F9F6E;
             font-size: 14px;
           }
 
           &.active {
-            background: #e6f7ff;
-            color: #1890ff;
+            background: #FFECEC;
+            color: #E23D3D;
             font-weight: 500;
-            .step-dot { background: #1890ff; box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.2); }
+            .step-dot { background: #E23D3D; box-shadow: 0 0 0 3px rgba(226, 61, 61, 0.2); }
           }
 
           &.done {
             background: #f6ffed;
-            color: #52c41a;
-            .step-dot { background: #52c41a; }
+            color: #0F9F6E;
+            .step-dot { background: #0F9F6E; }
           }
         }
       }
@@ -742,15 +742,15 @@ export default {
       padding: 24px;
       margin-bottom: 20px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      border-left: 6px solid #1890ff;
+      border-left: 6px solid #E23D3D;
 
       &.decision-buy {
-        border-left-color: #52c41a;
+        border-left-color: #0F9F6E;
         background: linear-gradient(135deg, #f6ffed 0%, #fff 100%);
       }
 
       &.decision-sell {
-        border-left-color: #ff4d4f;
+        border-left-color: #E23D3D;
         background: linear-gradient(135deg, #fff2f0 0%, #fff 100%);
       }
 
@@ -831,8 +831,8 @@ export default {
           font-weight: 700;
           color: #262626;
 
-          &.positive { color: #52c41a; }
-          &.negative { color: #ff4d4f; }
+          &.positive { color: #0F9F6E; }
+          &.negative { color: #E23D3D; }
         }
 
         .price-hint {
@@ -851,14 +851,14 @@ export default {
           margin-top: 4px;
           font-weight: 600;
 
-          &.positive { color: #52c41a; }
-          &.negative { color: #ff4d4f; }
+          &.positive { color: #0F9F6E; }
+          &.negative { color: #E23D3D; }
         }
 
-        &.current { border-top: 3px solid #1890ff; }
-        &.entry { border-top: 3px solid #722ed1; }
-        &.stop { border-top: 3px solid #ff4d4f; }
-        &.target { border-top: 3px solid #52c41a; }
+        &.current { border-top: 3px solid #E23D3D; }
+        &.entry { border-top: 3px solid #0F9F6E; }
+        &.stop { border-top: 3px solid #E23D3D; }
+        &.target { border-top: 3px solid #0F9F6E; }
       }
     }
 
@@ -883,7 +883,7 @@ export default {
           color: #595959;
           margin-bottom: 12px;
 
-          .anticon { color: #1890ff; }
+          .anticon { color: #E23D3D; }
         }
 
         .score-value {
@@ -895,7 +895,7 @@ export default {
         }
 
         &.overall {
-          background: linear-gradient(135deg, #e6f7ff 0%, #fff 100%);
+          background: linear-gradient(135deg, #FFECEC 0%, #fff 100%);
           border: 1px solid #91d5ff;
         }
       }
@@ -914,10 +914,10 @@ export default {
         border-radius: 12px;
         padding: 20px;
         box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        border-left: 4px solid #1890ff;
+        border-left: 4px solid #E23D3D;
 
-        &.technical { border-left-color: #1890ff; }
-        &.fundamental { border-left-color: #722ed1; }
+        &.technical { border-left-color: #E23D3D; }
+        &.fundamental { border-left-color: #0F9F6E; }
         &.sentiment { border-left-color: #eb2f96; }
 
         .analysis-card-header {
@@ -933,8 +933,8 @@ export default {
             font-size: 20px;
           }
 
-          &.technical .anticon { color: #1890ff; }
-          &.fundamental .anticon { color: #722ed1; }
+          &.technical .anticon { color: #E23D3D; }
+          &.fundamental .anticon { color: #0F9F6E; }
           &.sentiment .anticon { color: #eb2f96; }
         }
 
@@ -986,13 +986,13 @@ export default {
             &::before {
               content: '•';
               margin-right: 8px;
-              color: #1890ff;
+              color: #E23D3D;
             }
           }
         }
 
         &.reasons {
-          border-left: 4px solid #52c41a;
+          border-left: 4px solid #0F9F6E;
         }
 
         &.risks {
@@ -1018,7 +1018,7 @@ export default {
         margin-bottom: 16px;
         color: #262626;
 
-        .anticon { color: #1890ff; }
+        .anticon { color: #E23D3D; }
       }
 
       .indicators-grid {
@@ -1043,10 +1043,10 @@ export default {
             font-weight: 600;
             color: #262626;
 
-            &.bullish, &.oversold { color: #52c41a; }
-            &.bearish, &.overbought { color: #ff4d4f; }
-            &.high-volatility { color: #ff4d4f; }
-            &.low-volatility { color: #52c41a; }
+            &.bullish, &.oversold { color: #0F9F6E; }
+            &.bearish, &.overbought { color: #E23D3D; }
+            &.high-volatility { color: #E23D3D; }
+            &.low-volatility { color: #0F9F6E; }
           }
 
           .indicator-signal {
@@ -1143,7 +1143,7 @@ export default {
 
   .decision-card {
     background: #2a2e39;
-    border-left-color: #1890ff;
+    border-left-color: #E23D3D;
 
     &.decision-buy {
       background: linear-gradient(135deg, rgba(82, 196, 26, 0.1) 0%, #2a2e39 100%);
@@ -1166,8 +1166,8 @@ export default {
   .detailed-analysis .analysis-card {
     background: linear-gradient(135deg, #2a2e39 0%, #1e222d 100%);
 
-    &.technical { border-left-color: #1890ff; }
-    &.fundamental { border-left-color: #722ed1; }
+    &.technical { border-left-color: #E23D3D; }
+    &.fundamental { border-left-color: #0F9F6E; }
     &.sentiment { border-left-color: #eb2f96; }
 
     .analysis-card-header {
@@ -1205,8 +1205,8 @@ export default {
   }
 
   .score-item.overall {
-    background: linear-gradient(135deg, rgba(24, 144, 255, 0.1) 0%, #2a2e39 100%);
-    border-color: #1890ff;
+    background: linear-gradient(135deg, rgba(226, 61, 61, 0.1) 0%, #2a2e39 100%);
+    border-color: #E23D3D;
   }
 
   .detail-list li {

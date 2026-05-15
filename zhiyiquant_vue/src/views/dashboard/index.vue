@@ -1176,7 +1176,7 @@ export default {
       if (type.includes('open_short') || type.includes('add_short')) return 'red'
       if (type.includes('close_long')) return 'orange'
       if (type.includes('close_short')) return 'purple'
-      return 'blue'
+      return 'orange'
     },
     getSignalTypeText (type) {
       if (!type) return '-'
@@ -1193,7 +1193,7 @@ export default {
     getStatusColor (status) {
       const colorMap = {
         'pending': 'orange',
-        'processing': 'blue',
+        'processing': 'gold',
         'completed': 'green',
         'failed': 'red',
         'cancelled': 'default'
@@ -1230,10 +1230,10 @@ export default {
       const map = {
         binance: 'gold',
         okx: 'purple',
-        bitget: 'cyan',
-        signal: 'geekblue'
+        bitget: 'green',
+        signal: 'orange'
       }
-      return map[ex] || 'blue'
+      return map[ex] || 'orange'
     },
     formatNumber (num, digits = 2) {
       if (num === undefined || num === null) return '0.00'
@@ -1375,18 +1375,18 @@ export default {
       const isDark = this.isDarkTheme
       const textColor = isDark ? '#9ca3af' : '#6b7280'
 
-      // Modern gradient colors
+      // Market red-green gradient colors
       const colors = [
         new echarts.graphic.LinearGradient(0, 0, 1, 1, [
-          { offset: 0, color: '#3b82f6' },
-          { offset: 1, color: '#1d4ed8' }
+          { offset: 0, color: '#ff7a70' },
+          { offset: 1, color: '#e23d3d' }
         ]),
         new echarts.graphic.LinearGradient(0, 0, 1, 1, [
-          { offset: 0, color: '#8b5cf6' },
-          { offset: 1, color: '#6d28d9' }
+          { offset: 0, color: '#0f9f6e' },
+          { offset: 1, color: '#5f364d' }
         ]),
         new echarts.graphic.LinearGradient(0, 0, 1, 1, [
-          { offset: 0, color: '#10b981' },
+          { offset: 0, color: '#E23D3D' },
           { offset: 1, color: '#059669' }
         ]),
         new echarts.graphic.LinearGradient(0, 0, 1, 1, [
@@ -1413,7 +1413,7 @@ export default {
           formatter: (p) => {
             const sv = (p && p.data && typeof p.data.signedValue === 'number') ? p.data.signedValue : 0
             const svStr = (sv >= 0 ? '+' : '') + this.formatNumber(sv, 2)
-            const svColor = sv >= 0 ? '#10b981' : '#ef4444'
+            const svColor = sv >= 0 ? '#E23D3D' : '#0F9F6E'
             return `
               <div style="padding: 4px 0;">
                 <div style="font-weight:600;margin-bottom:6px;">${p.name}</div>
@@ -1511,7 +1511,7 @@ export default {
           extraCssText: 'box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-radius: 12px;',
           axisPointer: {
             type: 'line',
-            lineStyle: { color: 'rgba(239, 68, 68, 0.4)', type: 'dashed' }
+            lineStyle: { color: 'rgba(15, 159, 110, 0.4)', type: 'dashed' }
           },
           formatter: (params) => {
             const p = Array.isArray(params) ? params[0] : null
@@ -1524,13 +1524,13 @@ export default {
                 <div style="font-weight:600;margin-bottom:10px;font-size:14px;color:${isDark ? '#fafafa' : '#18181b'}">${date}</div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                   <span style="display:flex;align-items:center;gap:8px;">
-                    <span style="width:10px;height:10px;border-radius:2px;background:linear-gradient(180deg,#f87171,#dc2626);"></span>
+                    <span style="width:10px;height:10px;border-radius:2px;background:linear-gradient(180deg,#5ad39f,#E23D3D);"></span>
                     <span style="color:${textColor}">${this.$t('dashboard.drawdown') || 'Drawdown'}</span>
                   </span>
-                  <span style="font-weight:700;color:#ef4444;font-family:monospace;">-$${vStr}</span>
+                  <span style="font-weight:700;color:#0F9F6E;font-family:monospace;">-$${vStr}</span>
                 </div>
                 <div style="background:${isDark ? 'rgba(63,63,70,0.5)' : 'rgba(228,228,231,0.5)'};height:6px;border-radius:3px;overflow:hidden;">
-                  <div style="width:${pctOfMax}%;height:100%;background:linear-gradient(90deg,#f87171,#ef4444);border-radius:3px;"></div>
+                  <div style="width:${pctOfMax}%;height:100%;background:linear-gradient(90deg,#5ad39f,#0F9F6E);border-radius:3px;"></div>
                 </div>
               </div>
             `
@@ -1573,17 +1573,17 @@ export default {
             lineStyle: {
               width: 2.5,
               color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                { offset: 0, color: '#ef4444' },
-                { offset: 0.5, color: '#f87171' },
+                { offset: 0, color: '#0F9F6E' },
+                { offset: 0.5, color: '#5ad39f' },
                 { offset: 1, color: '#fca5a5' }
               ]),
-              shadowColor: 'rgba(239, 68, 68, 0.4)',
+              shadowColor: 'rgba(15, 159, 110, 0.4)',
               shadowBlur: 8,
               shadowOffsetY: 4
             },
             areaStyle: {
               color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: isDark ? 'rgba(239, 68, 68, 0.4)' : 'rgba(239, 68, 68, 0.25)' },
+                { offset: 0, color: isDark ? 'rgba(15, 159, 110, 0.4)' : 'rgba(15, 159, 110, 0.25)' },
                 { offset: 0.5, color: isDark ? 'rgba(248, 113, 113, 0.15)' : 'rgba(248, 113, 113, 0.1)' },
                 { offset: 1, color: 'transparent' }
               ])
@@ -1593,10 +1593,10 @@ export default {
               symbolSize: 45,
               itemStyle: {
                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  { offset: 0, color: '#f87171' },
-                  { offset: 1, color: '#dc2626' }
+                  { offset: 0, color: '#5ad39f' },
+                  { offset: 1, color: '#E23D3D' }
                 ]),
-                shadowColor: 'rgba(239, 68, 68, 0.5)',
+                shadowColor: 'rgba(15, 159, 110, 0.5)',
                 shadowBlur: 10
               },
               label: {
@@ -1656,7 +1656,7 @@ export default {
               if (p.seriesName === tradeCountLabel) count = p.data || 0
               if (p.seriesName === profitLabel) profit = p.data || 0
             }
-            const profitColor = profit >= 0 ? '#10b981' : '#ef4444'
+            const profitColor = profit >= 0 ? '#E23D3D' : '#0F9F6E'
             const profitStr = (profit >= 0 ? '+' : '') + this.formatNumber(profit, 2)
             return `
               <div style="padding: 4px 0;">
@@ -1695,8 +1695,8 @@ export default {
             itemStyle: {
               borderRadius: [3, 3, 0, 0],
               color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: '#60a5fa' },
-                { offset: 1, color: '#3b82f6' }
+                { offset: 0, color: '#ff7a70' },
+                { offset: 1, color: '#e23d3d' }
               ])
             }
           },
@@ -1706,7 +1706,7 @@ export default {
             data: profits,
             smooth: true,
             showSymbol: false,
-            lineStyle: { width: 2, color: '#a855f7' }
+            lineStyle: { width: 2, color: '#0f9f6e' }
           }
         ]
       }
@@ -1723,28 +1723,28 @@ export default {
 
 <style lang="less" scoped>
 // Design tokens
-@bg-dark: #0f172a;
-@bg-card-dark: #1e293b;
-@bg-card-hover-dark: #334155;
-@border-dark: #334155;
-@text-primary-dark: #f1f5f9;
-@text-secondary-dark: #94a3b8;
+@bg-dark: #f3f6f4;
+@bg-card-dark: #ffffff;
+@bg-card-hover-dark: #edf5f0;
+@border-dark: #dce5df;
+@text-primary-dark: #20242a;
+@text-secondary-dark: #68707a;
 
-@bg-light: #f8fafc;
+@bg-light: #f3f6f4;
 @bg-card-light: #ffffff;
-@border-light: #e2e8f0;
-@text-primary-light: #1e293b;
-@text-secondary-light: #64748b;
+@border-light: #dce5df;
+@text-primary-light: #20242a;
+@text-secondary-light: #68707a;
 
 // Colors
-@green: #10b981;
-@green-light: #34d399;
-@red: #ef4444;
-@red-light: #f87171;
-@blue: #3b82f6;
-@purple: #8b5cf6;
+@green: #E23D3D;
+@green-light: #ff7a70;
+@red: #0F9F6E;
+@red-light: #5ad39f;
+@blue: #e23d3d;
+@purple: #0f9f6e;
 @amber: #f59e0b;
-@cyan: #06b6d4;
+@cyan: #0f9f6e;
 
 .dashboard-pro {
   min-height: 100vh;
@@ -1804,11 +1804,11 @@ export default {
         &.no-data { background: rgba(51, 65, 85, 0.2); }
 
         &.profit {
-          background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.25) 100%);
+          background: linear-gradient(135deg, rgba(226, 61, 61, 0.15) 0%, rgba(226, 61, 61, 0.25) 100%);
         }
 
         &.loss {
-          background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.25) 100%);
+          background: linear-gradient(135deg, rgba(15, 159, 110, 0.15) 0%, rgba(15, 159, 110, 0.25) 100%);
         }
 
         &.zero {
@@ -1905,7 +1905,7 @@ export default {
       right: -50%;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(226, 61, 61, 0.15) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -1928,7 +1928,7 @@ export default {
       align-items: center;
       justify-content: center;
       border-radius: 8px;
-      background: rgba(59, 130, 246, 0.1);
+      background: rgba(226, 61, 61, 0.12);
       color: @blue;
       font-size: 16px;
     }
@@ -1979,7 +1979,7 @@ export default {
 
     // Primary card with gradient
     &.kpi-primary {
-      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%);
+      background: linear-gradient(135deg, #a51d2a 0%, #e23d3d 52%, #ff7a70 100%);
       border: none;
 
       .kpi-icon {
@@ -2008,7 +2008,7 @@ export default {
 
           .ring-bg {
             fill: none;
-            stroke: rgba(16, 185, 129, 0.15);
+            stroke: rgba(226, 61, 61, 0.15);
             stroke-width: 3;
           }
 
@@ -2021,20 +2021,20 @@ export default {
           }
         }
       }
-      .kpi-icon { background: rgba(16, 185, 129, 0.1); color: @green; }
+      .kpi-icon { background: rgba(226, 61, 61, 0.1); color: @green; }
     }
 
     &.kpi-profit-factor {
-      .kpi-icon { background: rgba(139, 92, 246, 0.1); color: @purple; }
+      .kpi-icon { background: rgba(15, 159, 110, 0.10); color: @purple; }
     }
 
     &.kpi-drawdown {
-      .kpi-icon { background: rgba(239, 68, 68, 0.1); color: @red; }
+      .kpi-icon { background: rgba(15, 159, 110, 0.1); color: @red; }
       .kpi-value .amount { color: @red; }
     }
 
     &.kpi-trades {
-      .kpi-icon { background: rgba(6, 182, 212, 0.1); color: @cyan; }
+      .kpi-icon { background: rgba(15, 159, 110, 0.10); color: @cyan; }
     }
 
     &.kpi-strategies {
@@ -2113,7 +2113,7 @@ export default {
           width: 80px;
           height: 10px;
           border-radius: 3px;
-          background: linear-gradient(90deg, #ef4444, #fca5a5, #f4f4f5, #86efac, #22c55e);
+          background: linear-gradient(90deg, #0F9F6E, #fca5a5, #f4f4f5, #5AD39F, #0F9F6E);
         }
       }
     }
@@ -2257,24 +2257,24 @@ export default {
           }
 
           &.profit {
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.2) 100%);
-            border-color: rgba(34, 197, 94, 0.3);
+            background: linear-gradient(135deg, rgba(226, 61, 61, 0.12) 0%, rgba(226, 61, 61, 0.2) 100%);
+            border-color: rgba(226, 61, 61, 0.3);
 
             &:hover {
-              background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.3) 100%);
+              background: linear-gradient(135deg, rgba(226, 61, 61, 0.2) 0%, rgba(226, 61, 61, 0.3) 100%);
               transform: translateY(-2px);
-              box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+              box-shadow: 0 4px 12px rgba(226, 61, 61, 0.2);
             }
           }
 
           &.loss {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.2) 100%);
-            border-color: rgba(239, 68, 68, 0.3);
+            background: linear-gradient(135deg, rgba(15, 159, 110, 0.12) 0%, rgba(15, 159, 110, 0.2) 100%);
+            border-color: rgba(15, 159, 110, 0.3);
 
             &:hover {
-              background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.3) 100%);
+              background: linear-gradient(135deg, rgba(15, 159, 110, 0.2) 0%, rgba(15, 159, 110, 0.3) 100%);
               transform: translateY(-2px);
-              box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+              box-shadow: 0 4px 12px rgba(15, 159, 110, 0.2);
             }
           }
 
@@ -2339,7 +2339,7 @@ export default {
 
       &.rank-top {
         border-color: transparent;
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+        background: linear-gradient(135deg, rgba(226, 61, 61, 0.10) 0%, rgba(123, 75, 99, 0.08) 100%);
       }
 
       .rank-badge {
@@ -2500,7 +2500,7 @@ export default {
     }
 
     ::v-deep .ant-table-tbody > tr:hover > td {
-      background: rgba(59, 130, 246, 0.04);
+      background: rgba(226, 61, 61, 0.055);
     }
 
     ::v-deep .ant-pagination {
@@ -2529,11 +2529,11 @@ export default {
     font-weight: 600;
 
     &.long {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(226, 61, 61, 0.1);
       color: @green;
     }
     &.short {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(15, 159, 110, 0.1);
       color: @red;
     }
   }
@@ -2546,11 +2546,11 @@ export default {
     font-weight: 600;
 
     &.long {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(226, 61, 61, 0.1);
       color: @green;
     }
     &.short {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(15, 159, 110, 0.1);
       color: @red;
     }
     &.close-long {
@@ -2558,7 +2558,7 @@ export default {
       color: @amber;
     }
     &.close-short {
-      background: rgba(139, 92, 246, 0.1);
+      background: rgba(15, 159, 110, 0.10);
       color: @purple;
     }
   }
@@ -2569,7 +2569,7 @@ export default {
     border-radius: 4px;
     font-size: 11px;
     font-weight: 600;
-    background: rgba(59, 130, 246, 0.1);
+    background: rgba(226, 61, 61, 0.12);
     color: @blue;
   }
 
@@ -2581,9 +2581,9 @@ export default {
     font-weight: 600;
 
     &.binance { background: rgba(240, 185, 11, 0.1); color: #f0b90b; }
-    &.okx { background: rgba(139, 92, 246, 0.1); color: @purple; }
-    &.bitget { background: rgba(6, 182, 212, 0.1); color: @cyan; }
-    &.signal { background: rgba(59, 130, 246, 0.1); color: @blue; }
+    &.okx { background: rgba(15, 159, 110, 0.10); color: @purple; }
+    &.bitget { background: rgba(15, 159, 110, 0.10); color: @cyan; }
+    &.signal { background: rgba(226, 61, 61, 0.12); color: @blue; }
   }
 
   .market-type {
@@ -2600,9 +2600,9 @@ export default {
     font-weight: 600;
 
     &.pending { background: rgba(245, 158, 11, 0.1); color: @amber; }
-    &.processing { background: rgba(59, 130, 246, 0.1); color: @blue; }
-    &.completed { background: rgba(16, 185, 129, 0.1); color: @green; }
-    &.failed { background: rgba(239, 68, 68, 0.1); color: @red; }
+    &.processing { background: rgba(226, 61, 61, 0.12); color: @blue; }
+    &.completed { background: rgba(226, 61, 61, 0.1); color: @green; }
+    &.failed { background: rgba(15, 159, 110, 0.1); color: @red; }
     &.cancelled { background: rgba(100, 116, 139, 0.1); color: @text-secondary-light; }
   }
 
@@ -2683,6 +2683,260 @@ export default {
 
     .ranking-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  // 2026 workstation visual layer
+  & {
+    padding: 18px;
+    background:
+      linear-gradient(90deg, rgba(32, 36, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(32, 36, 42, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(6, minmax(142px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .kpi-card {
+    min-height: 138px;
+    border-radius: 8px;
+    border: 1px solid rgba(32, 36, 42, 0.13);
+    border-left: 3px solid rgba(226, 61, 61, 0.74);
+    background: rgba(255, 255, 255, 0.80);
+    box-shadow: none;
+    backdrop-filter: blur(18px);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 44px rgba(20, 32, 42, 0.10);
+      border-color: rgba(226, 61, 61, 0.46);
+    }
+
+    .kpi-glow {
+      display: none;
+    }
+
+    .kpi-header {
+      margin-bottom: 18px;
+    }
+
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(241, 213, 183, 0.78);
+      color: #7a1422;
+    }
+
+    .kpi-label {
+      color: #68707a;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value .amount {
+      color: #20242a;
+      font-size: 30px;
+      font-weight: 820;
+      letter-spacing: 0;
+    }
+
+    .kpi-value .currency,
+    .kpi-value .unit,
+    .kpi-sub {
+      color: #68707a;
+    }
+
+    &.kpi-primary {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #a51d2a 0%, #e23d3d 54%, #ff7a70 100%);
+      border-color: rgba(143, 31, 43, 0.42);
+      color: #ffffff;
+
+      .kpi-icon {
+        background: rgba(255, 255, 255, 0.88);
+        color: #7a1422;
+      }
+
+      .kpi-label,
+      .kpi-value .currency,
+      .kpi-value .amount,
+      .kpi-value .unit {
+        color: #ffffff;
+      }
+
+      .kpi-sub {
+        color: rgba(255, 255, 255, 0.78);
+      }
+    }
+
+    &.kpi-win-rate,
+    &.kpi-profit-factor,
+    &.kpi-trades {
+      border-left-color: #0f9f6e;
+    }
+
+    &.kpi-drawdown {
+      border-left-color: #ff5f4f;
+    }
+
+    &.kpi-strategies {
+      border-left-color: #f59e0b;
+    }
+  }
+
+  .chart-row,
+  .table-row {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .chart-panel,
+  .table-panel {
+    border-radius: 8px;
+    border: 1px solid rgba(32, 36, 42, 0.13);
+    background: rgba(255, 255, 255, 0.80);
+    box-shadow: none;
+    backdrop-filter: blur(18px);
+
+    .panel-header {
+      padding: 13px 16px;
+      border-color: rgba(32, 36, 42, 0.12);
+      background: rgba(255, 255, 255, 0.38);
+    }
+
+    .panel-title {
+      color: #20242a;
+      font-size: 13px;
+      font-weight: 780;
+
+      .anticon {
+        color: #e23d3d;
+      }
+    }
+
+    .panel-badge {
+      border-radius: 999px;
+      background: #e23d3d;
+      color: #ffffff;
+    }
+
+    .chart-body {
+      padding: 12px;
+    }
+  }
+
+  .profit-calendar {
+    padding: 12px;
+
+    .month-summary {
+      border-radius: 8px;
+      background: #f8eedf;
+    }
+
+    .calendar-grid .calendar-cell {
+      height: 38px;
+      border-radius: 4px;
+      background: #f8eedf;
+    }
+  }
+
+  .ranking-card {
+    border-radius: 8px;
+    border-color: rgba(32, 36, 42, 0.13);
+    background: rgba(248, 238, 223, 0.72);
+
+    &.rank-top {
+      background: rgba(241, 213, 183, 0.34);
+      border-color: rgba(226, 61, 61, 0.24);
+    }
+
+    .rank-badge {
+      border-radius: 6px;
+      background: #e23d3d;
+      color: #ffffff;
+    }
+  }
+
+  .pro-table {
+    ::v-deep .ant-table-thead > tr > th {
+      background: #f8eedf;
+      color: #68707a;
+      letter-spacing: 0.02em;
+    }
+
+    ::v-deep .ant-table-tbody > tr:hover > td {
+      background: rgba(226, 61, 61, 0.055);
+    }
+  }
+
+  .side-tag,
+  .type-tag,
+  .symbol-tag,
+  .exchange-tag,
+  .status-tag {
+    border-radius: 999px;
+  }
+
+  &.theme-dark {
+    background:
+      linear-gradient(90deg, rgba(32, 36, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(32, 36, 42, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+
+    .kpi-card,
+    .chart-panel,
+    .table-panel {
+      border-color: rgba(32, 36, 42, 0.13);
+      background: rgba(255, 255, 255, 0.80);
+    }
+
+    .kpi-card {
+      .kpi-value .amount,
+      .kpi-label {
+        color: #20242a;
+      }
+    }
+
+    .chart-panel,
+    .table-panel {
+      .panel-header {
+        border-color: rgba(32, 36, 42, 0.12);
+        background: rgba(255, 255, 255, 0.38);
+      }
+
+      .panel-title {
+        color: #20242a;
+      }
+    }
+
+    .ranking-card,
+    .profit-calendar .month-summary,
+    .profit-calendar .calendar-grid .calendar-cell {
+      border-color: rgba(32, 36, 42, 0.13);
+      background: rgba(248, 238, 223, 0.72);
+    }
+  }
+
+  @media (max-width: 1280px) {
+    .kpi-grid {
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 12px;
+
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kpi-card.kpi-primary {
+      grid-column: auto;
     }
   }
 }

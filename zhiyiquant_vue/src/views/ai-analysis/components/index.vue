@@ -46,7 +46,7 @@
                 <a-icon type="loading" spin :style="{ color: 'var(--primary-color)' }" />
               </div>
               <div class="agent-visual" v-if="getAgentStatus(agents.length - 1 - index) === 'completed'">
-                <a-icon type="check-circle" theme="filled" style="color: #52c41a" />
+                <a-icon type="check-circle" theme="filled" style="color: #0F9F6E" />
               </div>
             </div>
           </div>
@@ -194,7 +194,7 @@
             <!-- Debate Bull (看涨研究员) -->
             <div v-else-if="agents[selectedAgentIndex].resultKey === 'debate_bull' && analysisResults.debate?.bull" class="analysis-panel">
               <div class="debate-content">
-                <a-card :title="$t('dashboard.analysis.card.bullView')" class="bull-card" :headStyle="{ color: '#52c41a' }">
+                <a-card :title="$t('dashboard.analysis.card.bullView')" class="bull-card" :headStyle="{ color: '#0F9F6E' }">
                   <div>
                     <div class="confidence-tag" style="margin-bottom: 12px;">
                       <a-tag color="green">{{ $t('dashboard.analysis.score.confidence') }}: {{ analysisResults.debate.bull.confidence }}%</a-tag>
@@ -214,7 +214,7 @@
             <!-- Debate Bear (看跌研究员) -->
             <div v-else-if="agents[selectedAgentIndex].resultKey === 'debate_bear' && analysisResults.debate?.bear" class="analysis-panel">
               <div class="debate-content">
-                <a-card :title="$t('dashboard.analysis.card.bearView')" class="bear-card" :headStyle="{ color: '#ff4d4f' }">
+                <a-card :title="$t('dashboard.analysis.card.bearView')" class="bear-card" :headStyle="{ color: '#E23D3D' }">
                   <div>
                     <div class="confidence-tag" style="margin-bottom: 12px;">
                       <a-tag color="red">{{ $t('dashboard.analysis.score.confidence') }}: {{ analysisResults.debate.bear.confidence }}%</a-tag>
@@ -251,7 +251,7 @@
                       <div class="decision-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
                         <span
                           style="font-size: 24px; font-weight: bold;"
-                          :style="{ color: analysisResults.trader_decision.decision === 'BUY' ? '#52c41a' : (analysisResults.trader_decision.decision === 'SELL' ? '#ff4d4f' : '#faad14') }"
+                          :style="{ color: analysisResults.trader_decision.decision === 'BUY' ? '#0F9F6E' : (analysisResults.trader_decision.decision === 'SELL' ? '#E23D3D' : '#faad14') }"
                         >
                           {{ analysisResults.trader_decision.decision }}
                         </span>
@@ -301,7 +301,7 @@
                     <div class="final-decision-header" style="text-align: center; margin-bottom: 24px;">
                       <div
                         style="font-size: 36px; font-weight: 800; margin-bottom: 8px;"
-                        :style="{ color: analysisResults.final_decision.decision === 'BUY' ? '#52c41a' : (analysisResults.final_decision.decision === 'SELL' ? '#ff4d4f' : '#faad14') }"
+                        :style="{ color: analysisResults.final_decision.decision === 'BUY' ? '#0F9F6E' : (analysisResults.final_decision.decision === 'SELL' ? '#E23D3D' : '#faad14') }"
                       >
                         {{ analysisResults.final_decision.decision }}
                       </div>
@@ -398,28 +398,15 @@
           <div v-if="currentStep > 0 && !hasResult && !hasAnalysisResults" class="running-interface">
             <!-- AI金融科技特效 -->
             <div class="vis-container">
-              <!-- 深色科技背景 -->
+              <!-- AI 金融可视化背景 -->
               <div class="tech-background">
-                <!-- 像素风格猫 -->
-                <!-- <div class="pixel-cat">
-                  <div class="cat-body"></div>
-                  <div class="cat-head"></div>
-                  <div class="cat-ear cat-ear-left"></div>
-                  <div class="cat-ear cat-ear-right"></div>
-                  <div class="cat-eye cat-eye-left"></div>
-                  <div class="cat-eye cat-eye-right"></div>
-                  <div class="cat-nose"></div>
-                  <div class="cat-mouth"></div>
-                  <div class="cat-tail"></div>
-                </div> -->
-
                 <!-- 神经网络连接线 -->
                 <svg class="neural-network" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
                   <defs>
                     <linearGradient id="neuralGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style="stop-color:rgba(24, 144, 255, 0.6);stop-opacity:1" />
+                      <stop offset="0%" style="stop-color:rgba(226, 61, 61, 0.6);stop-opacity:1" />
                       <stop offset="50%" style="stop-color:rgba(114, 46, 209, 0.4);stop-opacity:1" />
-                      <stop offset="100%" style="stop-color:rgba(24, 144, 255, 0.6);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(226, 61, 61, 0.6);stop-opacity:1" />
                     </linearGradient>
                   </defs>
                   <!-- 连接线 -->
@@ -478,8 +465,8 @@
                 <svg class="candlestick-chart" viewBox="0 0 400 150" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" style="stop-color:rgba(24, 144, 255, 0.4);stop-opacity:1" />
-                      <stop offset="100%" style="stop-color:rgba(24, 144, 255, 0);stop-opacity:0" />
+                      <stop offset="0%" style="stop-color:rgba(226, 61, 61, 0.4);stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:rgba(226, 61, 61, 0);stop-opacity:0" />
                     </linearGradient>
                     <filter id="glow">
                       <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
@@ -498,7 +485,7 @@
                       :y1="i * 30"
                       x2="400"
                       :y2="i * 30"
-                      stroke="rgba(24, 144, 255, 0.1)"
+                      stroke="rgba(226, 61, 61, 0.1)"
                       stroke-width="1"/>
                   </g>
                   <!-- K线 -->
@@ -508,7 +495,7 @@
                       :y1="getCandleHigh(i)"
                       :x2="i * 30 + 15"
                       :y2="getCandleLow(i)"
-                      stroke="rgba(24, 144, 255, 0.6)"
+                      stroke="rgba(226, 61, 61, 0.6)"
                       stroke-width="1"/>
                     <rect
                       :x="i * 30 + 10"
@@ -516,7 +503,7 @@
                       :width="10"
                       :height="Math.abs(getCandleOpen(i) - getCandleClose(i))"
                       :fill="getCandleColor(i)"
-                      stroke="rgba(24, 144, 255, 0.8)"
+                      stroke="rgba(226, 61, 61, 0.8)"
                       stroke-width="1"/>
                   </g>
                   <!-- 价格线 -->
@@ -524,7 +511,7 @@
                     class="price-line"
                     :d="getPriceLinePath()"
                     fill="none"
-                    stroke="rgba(24, 144, 255, 0.8)"
+                    stroke="rgba(226, 61, 61, 0.8)"
                     stroke-width="2"
                     filter="url(#glow)"/>
                 </svg>
@@ -668,7 +655,7 @@ export default {
           name: 'Technical Analyst',
           nameKey: 'ai-analysis.agent.technical',
           roleKey: 'ai-analysis.agent.role.technical',
-          color: '#1890ff',
+          color: '#E23D3D',
           scripts: ['ai-analysis.script.technical'],
           resultKey: 'technical' // 对应 technical 标签
         },
@@ -676,7 +663,7 @@ export default {
           name: 'News Analyst',
           nameKey: 'ai-analysis.agent.news',
           roleKey: 'ai-analysis.agent.role.news',
-          color: '#13c2c2',
+          color: '#0F9F6E',
           scripts: ['ai-analysis.script.news'],
           resultKey: 'news' // 对应 news 标签
         },
@@ -692,7 +679,7 @@ export default {
           name: 'Risk Analyst',
           nameKey: 'ai-analysis.agent.risk',
           roleKey: 'ai-analysis.agent.role.risk',
-          color: '#f5222d',
+          color: '#E23D3D',
           scripts: ['ai-analysis.script.risk'],
           resultKey: 'risk' // 对应 risk 标签
         },
@@ -700,7 +687,7 @@ export default {
           name: 'Bull Researcher',
           nameKey: 'ai-analysis.agent.bull',
           roleKey: 'ai-analysis.agent.role.bull',
-          color: '#52c41a',
+          color: '#0F9F6E',
           scripts: ['ai-analysis.panel.thinking'],
           resultKey: 'debate_bull' // 对应 debate.bull（看涨部分）
         },
@@ -708,7 +695,7 @@ export default {
           name: 'Bear Researcher',
           nameKey: 'ai-analysis.agent.bear',
           roleKey: 'ai-analysis.agent.role.bear',
-          color: '#f5222d',
+          color: '#E23D3D',
           scripts: ['ai-analysis.panel.thinking'],
           resultKey: 'debate_bear' // 对应 debate.bear（看跌部分）
         },
@@ -716,7 +703,7 @@ export default {
           name: 'Research Manager',
           nameKey: 'ai-analysis.agent.manager',
           roleKey: 'ai-analysis.agent.role.manager',
-          color: '#722ed1',
+          color: '#0F9F6E',
           scripts: ['ai-analysis.panel.thinking'],
           resultKey: 'debate_research' // 对应 debate.research_decision（研究结论）
         },
@@ -724,7 +711,7 @@ export default {
           name: 'Trader Agent',
           nameKey: 'ai-analysis.agent.trader',
           roleKey: 'ai-analysis.agent.role.trader',
-          color: '#1890ff',
+          color: '#E23D3D',
           scripts: ['ai-analysis.panel.thinking'],
           resultKey: 'trader_decision' // 对应 trader_decision
         },
@@ -748,7 +735,7 @@ export default {
           name: 'Safe Analyst',
           nameKey: 'ai-analysis.agent.safe',
           roleKey: 'ai-analysis.agent.role.safe',
-          color: '#52c41a',
+          color: '#0F9F6E',
           scripts: ['ai-analysis.panel.thinking'],
           resultKey: 'risk_debate' // 对应 risk_debate（safe）
         },
@@ -798,7 +785,7 @@ export default {
       return this.$store.getters.theme
     },
     primaryColor () {
-      return this.$store.state.app.color || '#1890ff'
+      return this.$store.state.app.color || '#E23D3D'
     },
     currentStageName () {
       if (this.currentStep === 0) return this.$t('ai-analysis.stage.idle')
@@ -947,7 +934,7 @@ export default {
     }
   },
   mounted () {
-    this.addLog('SYSTEM', 'ZhiYiQuant Quantum Core Initialized.', '#52c41a')
+    this.addLog('SYSTEM', 'ZhiYiQuant Quantum Core Initialized.', '#0F9F6E')
     this.addLog('SYSTEM', 'Awaiting target coordinates...', '#8c8c8c')
   },
   beforeDestroy () {
@@ -996,7 +983,7 @@ export default {
       })
 
       // Start simulation animation while backend processes
-      this.addLog('SYSTEM', 'Starting multi-agent analysis...', '#52c41a')
+      this.addLog('SYSTEM', 'Starting multi-agent analysis...', '#0F9F6E')
       // Small delay before starting simulation for visual effect
       setTimeout(() => {
         if (this.analyzing) {
@@ -1221,7 +1208,7 @@ export default {
             }
             this.currentStep = this.agents.length + 1
             this.hasResult = true
-            this.addLog('SYSTEM', 'Analysis complete. All agents finished.', '#52c41a')
+            this.addLog('SYSTEM', 'Analysis complete. All agents finished.', '#0F9F6E')
             // 默认选中第一个有结果的 agent（投资总监，显示在最上面）
             this.selectFirstAvailableAgent()
             this.stopTaskStatusPolling()
@@ -1238,7 +1225,7 @@ export default {
             }
           } else if (task.status === 'failed') {
             // 任务失败
-            this.addLog('SYSTEM', `Analysis failed: ${task.error_message || 'Unknown error'}`, '#f5222d')
+            this.addLog('SYSTEM', `Analysis failed: ${task.error_message || 'Unknown error'}`, '#E23D3D')
             this.stopTaskStatusPolling()
           } else if (task.status === 'processing') {
             // 任务还在处理中
@@ -1592,9 +1579,9 @@ export default {
 @bg-panel: var(--panel-bg);
 @text-main: var(--text-color);
 @neon-blue: var(--neon-main);
-@neon-purple: #722ed1;
-@neon-green: #52c41a;
-@neon-red: #f5222d;
+@neon-purple: #0F9F6E;
+@neon-green: #0F9F6E;
+@neon-red: #E23D3D;
 @border-color: var(--border-color);
 
 .metaverse-container {
@@ -2001,9 +1988,9 @@ export default {
     background: var(--panel-bg);
     border-color: var(--border-color);
 
-    &.score-high { border-left: 4px solid #52c41a; }
+    &.score-high { border-left: 4px solid #0F9F6E; }
     &.score-medium { border-left: 4px solid #faad14; }
-    &.score-low { border-left: 4px solid #f5222d; }
+    &.score-low { border-left: 4px solid #E23D3D; }
   }
 
   .score-content {
@@ -2074,12 +2061,12 @@ export default {
   .indicator-value,
   .risk-value {
     font-weight: bold;
-    &.indicator-positive { color: #52c41a; }
-    &.indicator-negative { color: #f5222d; }
+    &.indicator-positive { color: #0F9F6E; }
+    &.indicator-negative { color: #E23D3D; }
     &.indicator-neutral { color: var(--text-color); opacity: 0.6; }
-    &.risk-low { color: #52c41a; }
+    &.risk-low { color: #0F9F6E; }
     &.risk-medium { color: #faad14; }
-    &.risk-high { color: #f5222d; }
+    &.risk-high { color: #E23D3D; }
   }
 
   .news-item {
@@ -2379,7 +2366,7 @@ export default {
       justify-content: center;
       margin: 0 auto;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(24, 144, 255, 0.03) 0%, transparent 70%);
+      background: radial-gradient(circle at center, rgba(226, 61, 61, 0.03) 0%, transparent 70%);
 
       // 科技背景层
       .tech-background {
@@ -2390,126 +2377,6 @@ export default {
         height: 100%;
         z-index: 1;
         overflow: hidden;
-
-        // 像素风格猫
-        .pixel-cat {
-          position: absolute;
-          bottom: 15%;
-          left: 10%;
-          width: 80px;
-          height: 80px;
-          z-index: 2;
-          opacity: 0.5;
-          animation: catFloat 4s ease-in-out infinite;
-          image-rendering: pixelated;
-          image-rendering: -moz-crisp-edges;
-          image-rendering: crisp-edges;
-
-          .cat-body {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50px;
-            height: 40px;
-            background: #ffa500;
-            border: 2px solid #ff8c00;
-            box-shadow:
-              inset -4px 0 0 #ff8c00,
-              inset 4px 0 0 #ff8c00,
-              0 0 10px rgba(255, 165, 0, 0.4);
-          }
-
-          .cat-head {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50px;
-            height: 50px;
-            background: #ffa500;
-            border: 2px solid #ff8c00;
-            border-radius: 50% 50% 45% 45%;
-            box-shadow: 0 0 10px rgba(255, 165, 0, 0.4);
-          }
-
-          .cat-ear {
-            position: absolute;
-            top: -8px;
-            width: 16px;
-            height: 16px;
-            background: #ffa500;
-            border: 2px solid #ff8c00;
-            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-            box-shadow: 0 0 8px rgba(255, 165, 0, 0.4);
-
-            &.cat-ear-left {
-              left: 8px;
-            }
-
-            &.cat-ear-right {
-              right: 8px;
-            }
-          }
-
-          .cat-eye {
-            position: absolute;
-            top: 18px;
-            width: 6px;
-            height: 8px;
-            background: #00ffff;
-            border: 1px solid #00cccc;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #00ffff, 0 0 12px #00ffff;
-            animation: catBlink 3s ease-in-out infinite;
-
-            &.cat-eye-left {
-              left: 14px;
-            }
-
-            &.cat-eye-right {
-              right: 14px;
-            }
-          }
-
-          .cat-nose {
-            position: absolute;
-            top: 28px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 6px;
-            height: 4px;
-            background: #ff69b4;
-            clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
-          }
-
-          .cat-mouth {
-            position: absolute;
-            top: 32px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 12px;
-            height: 8px;
-            border: 1px solid #ff8c00;
-            border-top: none;
-            border-radius: 0 0 50% 50%;
-          }
-
-          .cat-tail {
-            position: absolute;
-            bottom: 20px;
-            right: -15px;
-            width: 20px;
-            height: 40px;
-            background: #ffa500;
-            border: 2px solid #ff8c00;
-            border-radius: 50% 0 0 50%;
-            transform: rotate(-20deg);
-            transform-origin: bottom left;
-            animation: catTail 2s ease-in-out infinite;
-            box-shadow: 0 0 8px rgba(255, 165, 0, 0.4);
-          }
-        }
 
         // 神经网络
         .neural-network {
@@ -2551,9 +2418,9 @@ export default {
             height: 200%;
             background: linear-gradient(to bottom,
               transparent 0%,
-              rgba(24, 144, 255, 0.1) 20%,
-              rgba(24, 144, 255, 0.6) 50%,
-              rgba(24, 144, 255, 0.1) 80%,
+              rgba(226, 61, 61, 0.1) 20%,
+              rgba(226, 61, 61, 0.6) 50%,
+              rgba(226, 61, 61, 0.1) 80%,
               transparent 100%);
             animation: matrixFall linear infinite;
             font-family: 'Courier New', monospace;
@@ -2609,7 +2476,7 @@ export default {
               &.ring-1 {
                 width: 100%;
                 height: 100%;
-                box-shadow: 0 0 20px rgba(24, 144, 255, 0.5);
+                box-shadow: 0 0 20px rgba(226, 61, 61, 0.5);
               }
 
               &.ring-2 {
@@ -2624,7 +2491,7 @@ export default {
                 width: 60%;
                 height: 60%;
                 animation-duration: 2s;
-                box-shadow: 0 0 10px rgba(24, 144, 255, 0.3);
+                box-shadow: 0 0 10px rgba(226, 61, 61, 0.3);
               }
             }
 
@@ -2634,7 +2501,7 @@ export default {
               border-radius: 50%;
               position: relative;
               z-index: 2;
-              filter: drop-shadow(0 0 15px rgba(24, 144, 255, 0.8));
+              filter: drop-shadow(0 0 15px rgba(226, 61, 61, 0.8));
               border: 2px solid var(--primary-color);
             }
 
@@ -2677,7 +2544,7 @@ export default {
             font-weight: bold;
             margin-bottom: 12px;
             color: var(--text-color);
-            text-shadow: 0 0 15px rgba(24, 144, 255, 0.8);
+            text-shadow: 0 0 15px rgba(226, 61, 61, 0.8);
             font-family: 'Orbitron', monospace;
           }
           .current-task-detail {
@@ -2715,7 +2582,7 @@ export default {
           }
 
           .price-line {
-            filter: drop-shadow(0 0 3px rgba(24, 144, 255, 0.8));
+            filter: drop-shadow(0 0 3px rgba(226, 61, 61, 0.8));
             stroke-dasharray: 10, 5;
             animation: priceLineFlow 3s ease-in-out infinite;
           }
@@ -2734,8 +2601,8 @@ export default {
         gap: 12px;
 
         .metric-card {
-          background: rgba(24, 144, 255, 0.05);
-          border: 1px solid rgba(24, 144, 255, 0.3);
+          background: rgba(226, 61, 61, 0.05);
+          border: 1px solid rgba(226, 61, 61, 0.3);
           border-radius: 4px;
           padding: 10px;
           backdrop-filter: blur(5px);
@@ -2762,7 +2629,7 @@ export default {
           .metric-bar {
             width: 100%;
             height: 4px;
-            background: rgba(24, 144, 255, 0.1);
+            background: rgba(226, 61, 61, 0.1);
             border-radius: 2px;
             overflow: hidden;
 
@@ -3071,13 +2938,13 @@ export default {
 @keyframes hologramPulse {
   0%, 100% {
     box-shadow:
-      0 0 20px rgba(24, 144, 255, 0.5),
-      inset 0 0 20px rgba(24, 144, 255, 0.2);
+      0 0 20px rgba(226, 61, 61, 0.5),
+      inset 0 0 20px rgba(226, 61, 61, 0.2);
   }
   50% {
     box-shadow:
-      0 0 40px rgba(24, 144, 255, 0.8),
-      inset 0 0 30px rgba(24, 144, 255, 0.4);
+      0 0 40px rgba(226, 61, 61, 0.8),
+      inset 0 0 30px rgba(226, 61, 61, 0.4);
   }
 }
 
@@ -3132,34 +2999,6 @@ export default {
   100% {
     transform: translateY(-200px);
     opacity: 0;
-  }
-}
-
-// 新特效动画
-@keyframes catFloat {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  50% {
-    transform: translateY(-10px) translateX(5px);
-  }
-}
-
-@keyframes catBlink {
-  0%, 90%, 100% {
-    height: 8px;
-  }
-  95% {
-    height: 2px;
-  }
-}
-
-@keyframes catTail {
-  0%, 100% {
-    transform: rotate(-20deg);
-  }
-  50% {
-    transform: rotate(-30deg);
   }
 }
 
@@ -3395,7 +3234,7 @@ export default {
         transform: scale(1.05);
         margin-right: 0;
         border-width: 2px;
-        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+        box-shadow: 0 4px 12px rgba(226, 61, 61, 0.3);
       }
 
       .agent-avatar {

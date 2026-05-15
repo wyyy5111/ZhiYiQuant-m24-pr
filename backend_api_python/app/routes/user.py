@@ -8,7 +8,7 @@ from email.utils import parseaddr
 from flask import Blueprint, jsonify, g, request
 
 from app.services.signal_notifier import SignalNotifier
-from app.services.user_service import get_user_service
+from app.services.user_service import DEFAULT_AVATAR, get_user_service, normalize_avatar
 from app.utils.auth import login_required
 from app.utils.logger import get_logger
 
@@ -35,7 +35,7 @@ def update_profile():
     data = {
         "nickname": payload.get("nickname") or "",
         "email": payload.get("email") or "",
-        "avatar": payload.get("avatar") or "/avatar2.jpg",
+        "avatar": normalize_avatar(payload.get("avatar") or DEFAULT_AVATAR),
     }
     success = get_user_service().update_profile(int(g.user_id), data)
     status = 200 if success else 400

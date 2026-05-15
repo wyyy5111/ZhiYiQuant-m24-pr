@@ -254,15 +254,15 @@ export default {
     },
     getNoticeColor (signalType) {
       const colorMap = {
-        'ai_monitor': '#722ed1',
+        'ai_monitor': '#0F9F6E',
         'price_alert': '#faad14',
-        'signal': '#1890ff',
-        'buy': '#52c41a',
-        'sell': '#f5222d',
+        'signal': '#E23D3D',
+        'buy': '#0F9F6E',
+        'sell': '#E23D3D',
         'hold': '#faad14',
-        'trade': '#13c2c2'
+        'trade': '#0F9F6E'
       }
-      return colorMap[signalType] || '#1890ff'
+      return colorMap[signalType] || '#E23D3D'
     },
     getNoticeTypeLabel (signalType) {
       const labelMap = {
@@ -282,7 +282,7 @@ export default {
         'SELL': 'red',
         'HOLD': 'orange'
       }
-      return colorMap[decision] || 'blue'
+      return colorMap[decision] || 'orange'
     },
     truncateMessage (message) {
       if (!message) return ''
@@ -487,11 +487,11 @@ export default {
 
   .notice-action {
     font-size: 12px;
-    color: #1890ff;
+    color: #E23D3D;
     cursor: pointer;
 
     &:hover {
-      color: #40a9ff;
+      color: #0F9F6E;
     }
   }
 }
@@ -512,7 +512,7 @@ export default {
   }
 
   &.unread {
-    background: #e6f7ff;
+    background: #FFECEC;
 
     &:hover {
       background: #bae7ff;
@@ -570,11 +570,11 @@ export default {
   border-top: 1px solid #f0f0f0;
 
   a {
-    color: #1890ff;
+    color: #E23D3D;
     cursor: pointer;
 
     &:hover {
-      color: #40a9ff;
+      color: #0F9F6E;
     }
   }
 }
@@ -746,10 +746,10 @@ body.realdark,
       }
 
       &.unread {
-        background: rgba(24, 144, 255, 0.15);
+        background: rgba(226, 61, 61, 0.15);
 
         &:hover {
-          background: rgba(24, 144, 255, 0.25);
+          background: rgba(226, 61, 61, 0.25);
         }
       }
 

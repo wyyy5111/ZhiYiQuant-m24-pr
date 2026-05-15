@@ -166,7 +166,7 @@
                 </span>
               </a-select-option>
               <a-select-option key="add-stock-option" value="__add_stock_option__" class="add-stock-option">
-                <div style="text-align: center; padding: 4px 0; color: #1890ff;">
+                <div style="text-align: center; padding: 4px 0; color: #E23D3D;">
                   <a-icon type="plus" style="margin-right: 4px;" />{{ $t('dashboard.analysis.watchlist.add') }}
                 </div>
               </a-select-option>
@@ -302,7 +302,7 @@ class="analyze-button">
                   <div class="symbol-item-content">
                     <span class="symbol-code">{{ item.symbol }}</span>
                     <span class="symbol-name">{{ item.name }}</span>
-                    <a-tag v-if="item.exchange" size="small" color="blue" style="margin-left: 8px;">
+                    <a-tag v-if="item.exchange" size="small" color="orange" style="margin-left: 8px;">
                       {{ item.exchange }}
                     </a-tag>
                   </div>
@@ -315,7 +315,7 @@ class="analyze-button">
         <!-- 热门标的 -->
         <div class="hot-symbols-section">
           <div class="section-title">
-            <a-icon type="fire" style="color: #ff4d4f; margin-right: 4px;" />
+            <a-icon type="fire" style="color: #E23D3D; margin-right: 4px;" />
             {{ $t('dashboard.analysis.modal.addStock.hotSymbols') }}
           </div>
           <a-spin :spinning="loadingHotSymbols">
@@ -398,7 +398,7 @@ class="analyze-button">
                     </a-tag>
                     <strong>{{ item.symbol }}</strong>
                     <a-tag
-                      :color="item.decision === 'BUY' ? 'green' : (item.decision === 'SELL' ? 'red' : 'blue')"
+                      :color="item.decision === 'BUY' ? 'green' : (item.decision === 'SELL' ? 'red' : 'orange')"
                       style="margin-left: 12px;"
                     >
                       {{ item.decision }}
@@ -426,7 +426,7 @@ class="analyze-button">
                         type="link"
                         size="small"
                         icon="delete"
-                        style="color: #ff4d4f;"
+                        style="color: #E23D3D;"
                       >
                         {{ $t('dashboard.analysis.modal.history.delete') }}
                       </a-button>
@@ -517,7 +517,7 @@ export default {
     ...mapGetters(['userInfo']),
     ...mapState({
       navTheme: state => state.app.theme,
-      primaryColor: state => state.app.color || '#1890ff'
+      primaryColor: state => state.app.color || '#E23D3D'
     }),
     isDarkTheme () {
       return this.navTheme === 'dark' || this.navTheme === 'realdark'
@@ -742,7 +742,7 @@ export default {
         'Crypto': 'purple',
         'Forex': 'gold',
         'Futures': 'cyan',
-        'AShare': 'blue',
+        'AShare': 'orange',
         'HShare': 'orange'
       }
       return colors[market] || 'default'
@@ -862,7 +862,7 @@ export default {
     getStatusColor (status) {
       const colors = {
         'pending': 'orange',
-        'processing': 'blue',
+        'processing': 'orange',
         'completed': 'green',
         'failed': 'red'
       }
@@ -1292,14 +1292,14 @@ export default {
     .ind-label { font-size: 9px; color: #94a3b8; text-transform: uppercase; }
     .ind-value { font-size: 13px; font-weight: 700; color: #1e293b; }
 
-    &.fear-greed.extreme-fear .ind-value { color: #dc2626; }
+    &.fear-greed.extreme-fear .ind-value { color: #E23D3D; }
     &.fear-greed.fear .ind-value { color: #ea580c; }
     &.fear-greed.neutral .ind-value { color: #ca8a04; }
     &.fear-greed.greed .ind-value { color: #65a30d; }
-    &.fear-greed.extreme-greed .ind-value { color: #16a34a; }
-    &.vix.low .ind-value { color: #16a34a; }
+    &.fear-greed.extreme-greed .ind-value { color: #0F9F6E; }
+    &.vix.low .ind-value { color: #0F9F6E; }
     &.vix.medium .ind-value { color: #ca8a04; }
-    &.vix.high .ind-value { color: #dc2626; }
+    &.vix.high .ind-value { color: #E23D3D; }
     &.dxy .ind-value { color: #2563eb; }
   }
 
@@ -1335,8 +1335,8 @@ export default {
         display: flex;
         align-items: center;
         gap: 1px;
-        &.up { color: #16a34a; }
-        &.down { color: #dc2626; }
+        &.up { color: #0F9F6E; }
+        &.down { color: #E23D3D; }
       }
     }
   }
@@ -1386,8 +1386,8 @@ export default {
         height: 22px;
         line-height: 20px;
         &.ant-radio-button-wrapper-checked {
-          background: var(--primary-color, #1890ff);
-          border-color: var(--primary-color, #1890ff);
+          background: var(--primary-color, #E23D3D);
+          border-color: var(--primary-color, #E23D3D);
           color: #fff;
         }
       }
@@ -1427,7 +1427,7 @@ export default {
         font-size: 12px;
         color: #64748b;
         font-weight: 600;
-        .anticon { margin-right: 6px; color: var(--primary-color, #1890ff); }
+        .anticon { margin-right: 6px; color: var(--primary-color, #E23D3D); }
       }
     }
 
@@ -1446,9 +1446,9 @@ export default {
         border-bottom: 1px solid #f1f5f9;
         font-size: 10px;
         &:last-child { border-bottom: none; }
-        &.high { border-left: 3px solid #dc2626; padding-left: 8px; margin-left: -4px; }
+        &.high { border-left: 3px solid #E23D3D; padding-left: 8px; margin-left: -4px; }
         &.medium { border-left: 3px solid #ca8a04; padding-left: 8px; margin-left: -4px; }
-        &.low { border-left: 3px solid #16a34a; padding-left: 8px; margin-left: -4px; }
+        &.low { border-left: 3px solid #0F9F6E; padding-left: 8px; margin-left: -4px; }
 
         .cal-date {
           font-size: 9px;
@@ -1465,8 +1465,8 @@ export default {
           display: flex;
           align-items: center;
           gap: 2px;
-          &.bullish { color: #16a34a; }
-          &.bearish { color: #dc2626; }
+          &.bullish { color: #0F9F6E; }
+          &.bearish { color: #E23D3D; }
           &.neutral { color: #94a3b8; }
         }
       }
@@ -1502,8 +1502,8 @@ export default {
     }
 
     .analyze-button {
-      background: var(--primary-color, #1890ff);
-      border-color: var(--primary-color, #1890ff);
+      background: var(--primary-color, #E23D3D);
+      border-color: var(--primary-color, #E23D3D);
     }
 
     .history-button {
@@ -1526,7 +1526,7 @@ export default {
 
       .placeholder-content {
         text-align: center;
-        .placeholder-icon { font-size: 72px; color: var(--primary-color, #1890ff); opacity: 0.5; margin-bottom: 20px; }
+        .placeholder-icon { font-size: 72px; color: var(--primary-color, #E23D3D); opacity: 0.5; margin-bottom: 20px; }
         h3 { font-size: 18px; color: #1e293b; margin-bottom: 8px; }
         p { font-size: 14px; color: #64748b; }
       }
@@ -1579,7 +1579,7 @@ export default {
       margin-bottom: 4px;
 
       &:hover { background: #f8fafc; }
-      &.active { background: #e6f7ff; border: 1px solid #91d5ff; }
+      &.active { background: #FFECEC; border: 1px solid #91d5ff; }
 
       .item-main {
         flex: 1;
@@ -1597,8 +1597,8 @@ export default {
           display: block;
           font-size: 10px;
           font-weight: 600;
-          &.up { color: #16a34a; }
-          &.down { color: #dc2626; }
+          &.up { color: #0F9F6E; }
+          &.down { color: #E23D3D; }
         }
       }
 
@@ -1607,7 +1607,7 @@ export default {
         font-size: 12px;
         opacity: 0;
         transition: opacity 0.2s;
-        &:hover { color: #dc2626; }
+        &:hover { color: #E23D3D; }
       }
 
       &:hover .item-remove { opacity: 1; }
@@ -1739,7 +1739,7 @@ export default {
     .watchlist-list {
       .watchlist-item {
         &:hover { background: #363c4e; }
-        &.active { background: rgba(24, 144, 255, 0.1); border-color: #1890ff; }
+        &.active { background: rgba(226, 61, 61, 0.1); border-color: #E23D3D; }
         .item-main {
           .item-symbol { color: #d1d4dc; }
           .item-name { color: #64748b; }
@@ -1757,7 +1757,7 @@ export default {
     .stock-chip {
       background: #2a2e39;
       border-color: #363c4e;
-      &:hover, &.active { border-color: var(--primary-color, #1890ff); background: rgba(24, 144, 255, 0.1); }
+      &:hover, &.active { border-color: var(--primary-color, #E23D3D); background: rgba(226, 61, 61, 0.1); }
       .chip-symbol { color: #d1d4dc; }
       .chip-price { color: #868993; }
     }
@@ -1826,8 +1826,8 @@ export default {
       border-color: #363c4e;
 
       &:hover, &.active {
-        border-color: var(--primary-color, #1890ff);
-        background: rgba(24, 144, 255, 0.1);
+        border-color: var(--primary-color, #E23D3D);
+        background: rgba(226, 61, 61, 0.1);
       }
 
       .chip-symbol { color: #d1d4dc; }

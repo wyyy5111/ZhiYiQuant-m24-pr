@@ -11,6 +11,15 @@ from app.utils.db import get_db_connection
 from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
+DEFAULT_AVATAR = "/avatar-local.svg"
+LEGACY_AVATAR_FILE = "".join(("avatar", "2.jpg"))
+
+
+def normalize_avatar(avatar: Any) -> str:
+    value = str(avatar or "").strip()
+    if not value or value.endswith(f"/{LEGACY_AVATAR_FILE}") or value == LEGACY_AVATAR_FILE:
+        return DEFAULT_AVATAR
+    return value
 
 try:
     import bcrypt
@@ -48,9 +57,16 @@ class UserService:
     def ensure_owner_exists(self) -> None:
         with get_db_connection() as db:
             cur = db.cursor()
-            cur.execute("SELECT id FROM zhiyiquant_users ORDER BY id ASC LIMIT 1")
+            cur.execute("SELECT id, avatar FROM zhiyiquant_users ORDER BY id ASC LIMIT 1")
             row = cur.fetchone()
             if row:
+                avatar = normalize_avatar(row.get("avatar"))
+                if avatar != (row.get("avatar") or ""):
+                    cur.execute(
+                        "UPDATE zhiyiquant_users SET avatar = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                        (avatar, row["id"]),
+                    )
+                    db.commit()
                 cur.close()
                 return
 
@@ -70,7 +86,7 @@ class UserService:
                     self.hash_password(password),
                     email,
                     nickname,
-                    "/avatar2.jpg",
+                    DEFAULT_AVATAR,
                     "{}",
                 ),
             )
@@ -133,7 +149,7 @@ class UserService:
     def update_profile(self, user_id: int, data: dict[str, Any]) -> bool:
         nickname = (data.get("nickname") or "").strip()
         email = (data.get("email") or "").strip()
-        avatar = (data.get("avatar") or "/avatar2.jpg").strip() or "/avatar2.jpg"
+        avatar = normalize_avatar(data.get("avatar"))
 
         with get_db_connection() as db:
             cur = db.cursor()

@@ -87,8 +87,8 @@ body.realdark .ant-dropdown-menu,
 
     &:hover,
     &.ant-dropdown-menu-item-selected {
-      background-color: #262626;
-      color: #1890ff;
+      background-color: #3a2d20;
+      color: #ff7a70;
     }
 
     .anticon {

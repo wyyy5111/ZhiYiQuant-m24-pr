@@ -175,6 +175,7 @@ export default {
       selectedSymbolValue: '',
       currentSymbol: '',
       timeframe: '1D',
+      timeframes: ['1m', '5m', '15m', '30m', '1H', '4H', '1D', '1W'],
       marketTypes: [],
       symbolOptions: [],
       indicators: [],
@@ -189,8 +190,7 @@ export default {
       showRunViewer: false,
       selectedRun: null,
       currentPrice: '',
-      priceChange: 0,
-      isMobile: false
+      priceChange: 0
     }
   },
   computed: {
@@ -203,19 +203,11 @@ export default {
     }
   },
   mounted () {
-    this.checkMobile()
-    window.addEventListener('resize', this.checkMobile)
     this.loadMarketTypes()
     this.loadHotSymbols()
     this.loadIndicators()
   },
-  beforeDestroy () {
-    window.removeEventListener('resize', this.checkMobile)
-  },
   methods: {
-    checkMobile () {
-      this.isMobile = window.innerWidth < 960
-    },
     formatChange (value) {
       const num = Number(value || 0)
       return `${num >= 0 ? '+' : ''}${num.toFixed(2)}%`
@@ -358,9 +350,11 @@ export default {
 
 <style lang="less" scoped>
 .indicator-analysis-page {
+  min-height: calc(100vh - 72px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
+  background: #fff;
 }
 
 .page-toolbar {
@@ -368,6 +362,9 @@ export default {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(32, 36, 42, 0.12);
+  background: #fff;
 }
 
 .toolbar-group {
@@ -384,17 +381,29 @@ export default {
 }
 
 .content-grid {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 16px;
+  gap: 0;
+  background: #fff;
 }
 
 .chart-panel,
 .indicator-panel {
   background: #fff;
-  border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 12px 30px rgba(16, 32, 40, 0.08);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.chart-panel {
+  min-width: 0;
+}
+
+.indicator-panel {
+  min-width: 0;
+  border-left: 1px solid rgba(32, 36, 42, 0.12);
 }
 
 .chart-header {
@@ -418,11 +427,11 @@ export default {
 }
 
 .symbol-price.up {
-  color: #52c41a;
+  color: #E23D3D;
 }
 
 .symbol-price.down {
-  color: #f5222d;
+  color: #0F9F6E;
 }
 
 .price-value {
@@ -478,6 +487,11 @@ export default {
 @media (max-width: 1200px) {
   .content-grid {
     grid-template-columns: 1fr;
+  }
+
+  .indicator-panel {
+    border-left: 0;
+    border-top: 1px solid rgba(32, 36, 42, 0.12);
   }
 }
 </style>

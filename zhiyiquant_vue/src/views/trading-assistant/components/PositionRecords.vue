@@ -217,7 +217,7 @@ export default {
 
 <style lang="less" scoped>
 // 颜色变量
-@primary-color: #1890ff;
+@primary-color: #E23D3D;
 @success-color: #0ecb81;
 @danger-color: #f6465d;
 
@@ -398,13 +398,13 @@ export default {
   }
 
   .profit {
-    color: @success-color;
+    color: #E23D3D;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    background: linear-gradient(135deg, rgba(14, 203, 129, 0.12) 0%, rgba(14, 203, 129, 0.06) 100%);
+    background: linear-gradient(135deg, rgba(226, 61, 61, 0.12) 0%, rgba(226, 61, 61, 0.06) 100%);
     border-radius: 6px;
 
     &::before {
@@ -414,13 +414,13 @@ export default {
   }
 
   .loss {
-    color: @danger-color;
+    color: #0F9F6E;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 4px;
     padding: 2px 8px;
-    background: linear-gradient(135deg, rgba(246, 70, 93, 0.12) 0%, rgba(246, 70, 93, 0.06) 100%);
+    background: linear-gradient(135deg, rgba(15, 159, 110, 0.12) 0%, rgba(15, 159, 110, 0.06) 100%);
     border-radius: 6px;
 
     &::before {
@@ -702,13 +702,13 @@ body.realdark .position-records[data-v-6c1eb557] .ant-empty .ant-empty-descripti
 .theme-dark .position-records[data-v-6c1eb557] .profit,
 body.dark .position-records[data-v-6c1eb557] .profit,
 body.realdark .position-records[data-v-6c1eb557] .profit {
-  color: #52c41a !important;
+  color: #E23D3D !important;
 }
 
 .theme-dark .position-records[data-v-6c1eb557] .loss,
 body.dark .position-records[data-v-6c1eb557] .loss,
 body.realdark .position-records[data-v-6c1eb557] .loss {
-  color: #ff4d4f !important;
+  color: #0F9F6E !important;
 }
 </style>
 

@@ -329,7 +329,7 @@
                   <span v-if="precisionInfo && precisionInfo.enabled" style="margin-left: 12px; border-left: 1px solid #d9d9d9; padding-left: 12px;">
                     <a-icon :type="precisionInfo.precision === 'high' ? 'thunderbolt' : 'clock-circle'" style="margin-right: 4px;" />
                     {{ $t('dashboard.indicator.backtest.precisionMode') }}:
-                    <a-tag :color="precisionInfo.precision === 'high' ? 'green' : 'blue'" size="small" style="margin-left: 4px;">
+                    <a-tag :color="precisionInfo.precision === 'high' ? 'green' : 'orange'" size="small" style="margin-left: 4px;">
                       {{ precisionInfo.timeframe }}
                     </a-tag>
                     <span style="color: #666; margin-left: 6px;">
@@ -556,12 +556,12 @@
               </a-tag>
             </template>
             <template slot="balance" slot-scope="text">
-              <span style="color: #1890ff; font-weight: 500;">
+              <span style="color: #E23D3D; font-weight: 500;">
                 ${{ text ? text.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '--' }}
               </span>
             </template>
             <template slot="profit" slot-scope="text">
-              <span :style="{ color: text > 0 ? '#52c41a' : text < 0 ? '#f5222d' : '#666' }">
+              <span :style="{ color: text > 0 ? '#E23D3D' : text < 0 ? '#0F9F6E' : '#666' }">
                 {{ formatMoney(text) }}
               </span>
             </template>
@@ -948,7 +948,7 @@ export default {
         // 新格式 - 做空
         'open_short': 'red',
         'add_short': 'magenta',
-        'close_short': 'blue',
+        'close_short': 'orange',
         'close_short_stop': 'red',
         'close_short_profit': 'cyan',
         'close_short_trailing': 'gold',
@@ -1295,10 +1295,10 @@ export default {
       const initialValue = equity[0] || 100000
       const finalValue = equity[equity.length - 1] || initialValue
       const isPositive = finalValue >= initialValue
-      const mainColor = isPositive ? '#52c41a' : '#f5222d'
+      const mainColor = isPositive ? '#E23D3D' : '#0F9F6E'
       const gradientColor = isPositive
-        ? [{ offset: 0, color: 'rgba(82, 196, 26, 0.35)' }, { offset: 1, color: 'rgba(82, 196, 26, 0.02)' }]
-        : [{ offset: 0, color: 'rgba(245, 34, 45, 0.35)' }, { offset: 1, color: 'rgba(245, 34, 45, 0.02)' }]
+        ? [{ offset: 0, color: 'rgba(226, 61, 61, 0.35)' }, { offset: 1, color: 'rgba(226, 61, 61, 0.02)' }]
+        : [{ offset: 0, color: 'rgba(15, 159, 110, 0.35)' }, { offset: 1, color: 'rgba(15, 159, 110, 0.02)' }]
 
       const option = {
         tooltip: {
@@ -1459,7 +1459,7 @@ export default {
   gap: 8px;
 
   .anticon {
-    color: #1890ff;
+    color: #E23D3D;
   }
 }
 
@@ -1518,16 +1518,16 @@ export default {
   }
 
   &.positive {
-    background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+    background: linear-gradient(135deg, #fff1f0 0%, #ffe2df 100%);
     .metric-value {
-      color: #52c41a;
+      color: #E23D3D;
     }
   }
 
   &.negative {
-    background: linear-gradient(135deg, #fff2f0 0%, #ffccc7 100%);
+    background: linear-gradient(135deg, #effaf4 0%, #d9f7e6 100%);
     .metric-value {
-      color: #f5222d;
+      color: #0F9F6E;
     }
   }
 
@@ -1605,7 +1605,7 @@ export default {
 
   .bar {
     width: 8px;
-    background: linear-gradient(180deg, #1890ff 0%, #52c41a 100%);
+    background: linear-gradient(180deg, #E23D3D 0%, #0F9F6E 100%);
     border-radius: 4px;
     animation: barPulse 1.2s ease-in-out infinite;
   }
@@ -1624,7 +1624,7 @@ export default {
   .loading-text {
     font-size: 16px;
     font-weight: 500;
-    color: #1890ff;
+    color: #E23D3D;
     margin-bottom: 8px;
   }
 

@@ -47,7 +47,7 @@
 
       <div v-if="loading" class="chart-overlay">
         <a-spin size="large">
-          <a-icon slot="indicator" type="loading" style="font-size: 24px; color: #13c2c2" spin />
+          <a-icon slot="indicator" type="loading" style="font-size: 24px; color: #0F9F6E" spin />
         </a-spin>
       </div>
 
@@ -73,7 +73,7 @@
       <!-- 初始提示蒙版 -->
       <div v-if="!symbol && !loading && !error && !pyodideLoadFailed" class="chart-overlay initial-hint">
         <div class="hint-box">
-          <a-icon type="line-chart" style="font-size: 48px; color: #1890ff; margin-bottom: 16px" />
+          <a-icon type="line-chart" style="font-size: 48px; color: #E23D3D; margin-bottom: 16px" />
           <div class="hint-title">{{ $t('dashboard.indicator.hint.selectSymbol') }}</div>
           <div class="hint-desc">{{ $t('dashboard.indicator.hint.selectSymbolDesc') }}</div>
         </div>
@@ -341,7 +341,7 @@ export default {
           splitAreaColor: ['rgba(250,250,250,0.05)', 'rgba(200,200,200,0.02)'],
           dataZoomBorder: '#2a2e39',
           dataZoomFiller: 'rgba(41, 98, 255, 0.15)',
-          dataZoomHandle: '#13c2c2',
+          dataZoomHandle: '#0F9F6E',
           dataZoomText: 'transparent',
           dataZoomBg: '#1f2943'
         }
@@ -360,8 +360,8 @@ export default {
           axisLabelColor: '#666',
           splitAreaColor: ['rgba(250,250,250,0.05)', 'rgba(200,200,200,0.02)'],
           dataZoomBorder: '#e8e8e8',
-          dataZoomFiller: 'rgba(24, 144, 255, 0.15)',
-          dataZoomHandle: '#1890ff',
+          dataZoomFiller: 'rgba(226, 61, 61, 0.15)',
+          dataZoomHandle: '#E23D3D',
           dataZoomText: '#999',
           dataZoomBg: '#f0f2f5'
         }
@@ -371,9 +371,9 @@ export default {
     // 根据主题获取指标颜色
     const getIndicatorColor = (idx) => {
       if (chartTheme.value === 'dark') {
-        return ['#13c2c2', '#e040fb', '#ffeb3b', '#00e676', '#ff6d00', '#9c27b0'][idx % 6]
+        return ['#E23D3D', '#0F9F6E', '#f59e0b', '#ff7a70', '#5ad39f', '#475569'][idx % 6]
       } else {
-        return ['#13c2c2', '#9c27b0', '#f57c00', '#1976d2', '#c2185b', '#7b1fa2'][idx % 6]
+        return ['#E23D3D', '#0F9F6E', '#f59e0b', '#ff7a70', '#16a873', '#475569'][idx % 6]
       }
     }
 
@@ -390,7 +390,7 @@ export default {
 
         loadingPython.value = true
 
-        // 动态加载 Pyodide（生产环境默认 CDN 优先，避免本地静态资源缺失导致 404 卡住/报错）
+        // 动态加载 Pyodide（默认 CDN 优先，避免本地静态资源缺失导致 404 卡住/报错）
         // 可通过环境变量自定义：
         // - VUE_APP_PYODIDE_CDN_BASE: 覆盖 CDN 基础路径（需以 / 结尾或会自动补齐）
         // - VUE_APP_PYODIDE_LOCAL_BASE: 覆盖本地基础路径（需以 / 结尾或会自动补齐）
@@ -404,7 +404,7 @@ export default {
         const preferCdnEnv = (process.env.VUE_APP_PYODIDE_PREFER_CDN || '').toString().toLowerCase()
         const preferCdn = preferCdnEnv
           ? (preferCdnEnv === 'true' || preferCdnEnv === '1' || preferCdnEnv === 'yes')
-          : (process.env.NODE_ENV === 'production')
+          : true
 
         const loadScript = (src) => new Promise((resolve, reject) => {
           // If script already inserted, reuse it
@@ -2238,8 +2238,8 @@ registerOverlay({
             }
           },
           bar: {
-            upColor: isDark ? '#0ecb81' : '#13c2c2',
-            downColor: isDark ? '#f6465d' : '#fa541c',
+            upColor: isDark ? '#f6465d' : '#E23D3D',
+            downColor: isDark ? '#0ecb81' : '#0F9F6E',
             noChangeColor: theme.borderColor
           }
         },
@@ -3475,24 +3475,24 @@ registerOverlay({
 
 .drawing-tool-btn:hover {
   background: #f0f2f5;
-  color: #1890ff;
+  color: #E23D3D;
 }
 
 .chart-left.theme-dark .drawing-tool-btn:hover {
   background: #1f2943;
-  color: #13c2c2;
+  color: #0F9F6E;
 }
 
 .drawing-tool-btn.active {
-  background: #e6f7ff;
-  color: #1890ff;
-  border: 1px solid #1890ff;
+  background: #FFECEC;
+  color: #E23D3D;
+  border: 1px solid #E23D3D;
 }
 
 .chart-left.theme-dark .drawing-tool-btn.active {
   background: #1f2943;
-  color: #13c2c2;
-  border-color: #13c2c2;
+  color: #0F9F6E;
+  border-color: #0F9F6E;
 }
 
 .drawing-toolbar .ant-divider-vertical {
@@ -3562,30 +3562,30 @@ registerOverlay({
 }
 
 .indicator-btn:hover {
-  color: #1890ff;
-  border-color: #1890ff;
-  background: #f0f8ff;
+  color: #E23D3D;
+  border-color: #E23D3D;
+  background: #FFF4F4;
 }
 
 .chart-left.theme-dark .indicator-btn:hover {
-  color: #13c2c2;
-  border-color: #13c2c2;
+  color: #0F9F6E;
+  border-color: #0F9F6E;
   background: #1f2943;
 }
 
 .indicator-btn.active {
-  color: #1890ff;
+  color: #E23D3D;
   background: #fff;
-  border-color: #1890ff;
+  border-color: #E23D3D;
   border-width: 2px;
-  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(226, 61, 61, 0.1);
 }
 
 .chart-left.theme-dark .indicator-btn.active {
-  color: #13c2c2;
+  color: #0F9F6E;
   background: #1f2943;
-  border-color: #13c2c2;
-  box-shadow: 0 0 0 2px rgba(19, 194, 194, 0.2);
+  border-color: #0F9F6E;
+  box-shadow: 0 0 0 2px rgba(15, 159, 110, 0.20);
 }
 
 .kline-chart-container {

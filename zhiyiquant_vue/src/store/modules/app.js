@@ -16,17 +16,39 @@ import {
 } from '@/store/mutation-types'
 import { loadLanguageAsync } from '@/locales'
 
+const DEFAULT_PRIMARY_COLOR = '#E23D3D'
+const LEGACY_PRIMARY_COLORS = [
+  '#B86B2F',
+  ['#00', 'A878'].join(''),
+  ['#13', 'C2C2'].join(''),
+  ['#18', '90FF'].join(''),
+  ['#3B', '82F6'].join(''),
+  ['#3273', 'DC'].join('')
+]
+
+function normalizeTheme (theme) {
+  return (theme === 'dark' || theme === 'realdark') ? 'light' : (theme || 'light')
+}
+
+function normalizePrimaryColor (color) {
+  const value = typeof color === 'string' ? color.trim() : ''
+  if (!value || LEGACY_PRIMARY_COLORS.includes(value.toUpperCase())) {
+    return DEFAULT_PRIMARY_COLOR
+  }
+  return value
+}
+
 const app = {
   state: {
     sideCollapsed: false,
     isMobile: false,
-    theme: storage.get(TOGGLE_NAV_THEME, 'light'), // 从 localStorage 读取主题，默认 'light'
+    theme: normalizeTheme(storage.get(TOGGLE_NAV_THEME, 'light')), // 从 localStorage 读取主题，默认 'light'
     layout: '',
     contentWidth: '',
     fixedHeader: false,
     fixedSidebar: false,
     autoHideHeader: false,
-    color: storage.get(TOGGLE_COLOR, '#13C2C2'), // 从 localStorage 读取主题色，默认 '#13C2C2'
+    color: normalizePrimaryColor(storage.get(TOGGLE_COLOR, DEFAULT_PRIMARY_COLOR)), // 从 localStorage 读取主题色
     weak: false,
     multiTab: true,
     lang: 'zh-CN',

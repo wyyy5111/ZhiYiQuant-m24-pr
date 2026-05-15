@@ -80,12 +80,12 @@
             </a-tag>
           </template>
           <template slot="balance" slot-scope="text">
-            <span style="color: #1890ff; font-weight: 500;">
+            <span style="color: #E23D3D; font-weight: 500;">
               ${{ text ? text.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '--' }}
             </span>
           </template>
           <template slot="profit" slot-scope="text">
-            <span :style="{ color: text > 0 ? '#52c41a' : text < 0 ? '#f5222d' : '#666' }">
+            <span :style="{ color: text > 0 ? '#E23D3D' : text < 0 ? '#0F9F6E' : '#666' }">
               {{ formatMoney(text) }}
             </span>
           </template>
@@ -167,7 +167,7 @@ export default {
         reduce_long: 'volcano',
         open_short: 'red',
         add_short: 'magenta',
-        close_short: 'blue',
+        close_short: 'orange',
         close_short_stop: 'red',
         close_short_profit: 'cyan',
         close_short_trailing: 'gold',
@@ -218,10 +218,10 @@ export default {
       const initialValue = equity[0] || 100000
       const finalValue = equity[equity.length - 1] || initialValue
       const isPositive = finalValue >= initialValue
-      const mainColor = isPositive ? '#52c41a' : '#f5222d'
+      const mainColor = isPositive ? '#E23D3D' : '#0F9F6E'
       const gradientColor = isPositive
-        ? [{ offset: 0, color: 'rgba(82, 196, 26, 0.35)' }, { offset: 1, color: 'rgba(82, 196, 26, 0.02)' }]
-        : [{ offset: 0, color: 'rgba(245, 34, 45, 0.35)' }, { offset: 1, color: 'rgba(245, 34, 45, 0.02)' }]
+        ? [{ offset: 0, color: 'rgba(226, 61, 61, 0.35)' }, { offset: 1, color: 'rgba(226, 61, 61, 0.02)' }]
+        : [{ offset: 0, color: 'rgba(15, 159, 110, 0.35)' }, { offset: 1, color: 'rgba(15, 159, 110, 0.02)' }]
 
       const option = {
         tooltip: { trigger: 'axis' },
@@ -270,8 +270,8 @@ export default {
   border-radius: 8px;
   padding: 12px;
 }
-.metric-card.positive { border-color: rgba(82, 196, 26, 0.35); }
-.metric-card.negative { border-color: rgba(245, 34, 45, 0.35); }
+.metric-card.positive { border-color: rgba(226, 61, 61, 0.35); }
+.metric-card.negative { border-color: rgba(15, 159, 110, 0.35); }
 .metric-label { color: #8c8c8c; font-size: 12px; }
 .metric-value { font-size: 18px; font-weight: 600; margin-top: 4px; }
 .metric-amount { color: #8c8c8c; font-size: 12px; margin-top: 4px; }

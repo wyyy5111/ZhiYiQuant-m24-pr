@@ -44,7 +44,7 @@
                     <a-icon :type="collapsedGroups[group.id] ? 'right' : 'down'" class="collapse-icon" />
                     <a-icon :type="groupByMode === 'symbol' ? 'stock' : 'folder'" class="group-icon" />
                     <span class="group-name">{{ group.baseName }}</span>
-                    <a-tag size="small" color="blue">{{ group.strategies.length }} {{
+                    <a-tag size="small" color="orange">{{ group.strategies.length }} {{
                       groupByMode === 'symbol' ? $t('trading-assistant.strategyCount') : $t('trading-assistant.symbolCount') }}</a-tag>
                   </div>
                   <div class="group-header-right" @click.stop>
@@ -506,7 +506,7 @@
                         </div>
                       </a-select-option>
                       <a-select-option key="__add_symbol_option__" value="__add_symbol_option__" class="add-symbol-option">
-                        <div style="width: 100%; text-align: center; padding: 4px 0; color: #1890ff; cursor: pointer;">
+                        <div style="width: 100%; text-align: center; padding: 4px 0; color: #E23D3D; cursor: pointer;">
                           <a-icon type="plus" style="margin-right: 4px;" />
                           <span>{{ $t('trading-assistant.form.addSymbol') }}</span>
                         </div>
@@ -589,7 +589,7 @@
                     </a-select-option>
                     <!-- 添加交易对选项 -->
                     <a-select-option key="__add_symbol_option__" value="__add_symbol_option__" class="add-symbol-option">
-                      <div style="width: 100%; text-align: center; padding: 4px 0; color: #1890ff; cursor: pointer;">
+                      <div style="width: 100%; text-align: center; padding: 4px 0; color: #E23D3D; cursor: pointer;">
                         <a-icon type="plus" style="margin-right: 4px;" />
                         <span>{{ $t('trading-assistant.form.addSymbol') }}</span>
                       </div>
@@ -621,7 +621,7 @@
                     </a-select-option>
                     <!-- 添加交易对选项 -->
                     <a-select-option key="__add_symbol_option__" value="__add_symbol_option__" class="add-symbol-option">
-                      <div style="width: 100%; text-align: center; padding: 4px 0; color: #1890ff; cursor: pointer;">
+                      <div style="width: 100%; text-align: center; padding: 4px 0; color: #E23D3D; cursor: pointer;">
                         <a-icon type="plus" style="margin-right: 4px;" />
                         <span>{{ $t('trading-assistant.form.addSymbol') }}</span>
                       </div>
@@ -1416,7 +1416,7 @@
                   <div class="symbol-item-content">
                     <span class="symbol-code">{{ item.symbol }}</span>
                     <span class="symbol-name">{{ item.name }}</span>
-                    <a-tag v-if="item.exchange" size="small" color="blue" style="margin-left: 8px;">
+                    <a-tag v-if="item.exchange" size="small" color="orange" style="margin-left: 8px;">
                       {{ item.exchange }}
                     </a-tag>
                   </div>
@@ -1429,7 +1429,7 @@
         <!-- 热门标的 -->
         <div class="hot-symbols-section">
           <div class="section-title">
-            <a-icon type="fire" style="color: #ff4d4f; margin-right: 4px;" />
+            <a-icon type="fire" style="color: #E23D3D; margin-right: 4px;" />
             {{ $t('dashboard.analysis.modal.addStock.hotSymbols') }}
           </div>
           <a-spin :spinning="loadingHotSymbols">
@@ -1459,7 +1459,7 @@
         <!-- 选中的标的显示 -->
         <div v-if="selectedAddSymbol" class="selected-symbol-section">
           <div class="section-title">
-            <a-icon type="check-circle" style="color: #52c41a; margin-right: 4px;" />
+            <a-icon type="check-circle" style="color: #0F9F6E; margin-right: 4px;" />
             {{ $t('dashboard.analysis.modal.addStock.selectedSymbol') }}
           </div>
           <div class="selected-symbol-info">
@@ -2224,7 +2224,7 @@ export default {
         Crypto: 'purple',
         Forex: 'gold',
         Futures: 'cyan',
-        AShare: 'blue',
+        AShare: 'orange',
         HShare: 'orange'
       }
       return colors[market] || 'default'
@@ -3224,7 +3224,7 @@ export default {
     },
     getIndicatorTypeColor (type) {
       const colors = {
-        trend: 'blue',
+        trend: 'orange',
         momentum: 'green',
         volatility: 'orange',
         volume: 'purple',
@@ -3263,10 +3263,10 @@ export default {
       // 为不同交易所设置不同的标签颜色
       const colorMap = {
         binance: 'gold',
-        okx: 'blue',
+        okx: 'orange',
         coinbaseexchange: 'cyan',
         kraken: 'purple',
-        bitfinex: 'geekblue',
+        bitfinex: 'orange',
         huobi: 'orange',
         gate: 'green',
         mexc: 'lime',
@@ -3274,9 +3274,9 @@ export default {
         bybit: 'red',
         bitget: 'magenta',
         bitmex: 'red',
-        deribit: 'blue',
+        deribit: 'orange',
         phemex: 'cyan',
-        bitmart: 'geekblue',
+        bitmart: 'orange',
         bitstamp: 'purple',
         bittrex: 'orange',
         poloniex: 'green',
@@ -3284,17 +3284,17 @@ export default {
         cryptocom: 'volcano',
         blockchaincom: 'magenta',
         bitflyer: 'red',
-        upbit: 'blue',
+        upbit: 'orange',
         bithumb: 'cyan',
         coinone: 'purple',
-        zb: 'geekblue',
+        zb: 'orange',
         lbank: 'orange',
         bibox: 'green',
         bigone: 'lime',
         bitrue: 'volcano',
         coinex: 'magenta',
         ftx: 'red',
-        ftxus: 'blue',
+        ftxus: 'orange',
         binanceus: 'gold',
         binancecoinm: 'gold',
         binanceusdm: 'gold',
@@ -3892,7 +3892,7 @@ export default {
 
 <style lang="less" scoped>
 // 主色调变量
-@primary-color: #1890ff;
+@primary-color: #E23D3D;
 @primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 @success-color: #0ecb81;
 @danger-color: #f6465d;
@@ -4269,14 +4269,14 @@ export default {
 
         .ant-btn-primary {
           border-radius: @border-radius-sm;
-          background: linear-gradient(135deg, @primary-color 0%, #40a9ff 100%);
+          background: linear-gradient(135deg, @primary-color 0%, #0F9F6E 100%);
           border: none;
-          box-shadow: 0 4px 12px rgba(24, 144, 255, 0.35);
+          box-shadow: 0 4px 12px rgba(226, 61, 61, 0.35);
           transition: all 0.3s ease;
 
           &:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(24, 144, 255, 0.45);
+            box-shadow: 0 6px 16px rgba(226, 61, 61, 0.45);
           }
         }
       }
@@ -4458,16 +4458,16 @@ export default {
 
         &:hover {
           background: linear-gradient(135deg, #f0f7ff 0%, #f5f9ff 100%);
-          border-color: rgba(24, 144, 255, 0.2);
+          border-color: rgba(226, 61, 61, 0.2);
           transform: translateX(4px);
-          box-shadow: 0 2px 12px rgba(24, 144, 255, 0.1);
+          box-shadow: 0 2px 12px rgba(226, 61, 61, 0.1);
         }
 
         &.active {
           background: linear-gradient(135deg, #e6f4ff 0%, #f0f9ff 100%);
           border-color: @primary-color;
           border-left: 4px solid @primary-color;
-          box-shadow: 0 4px 16px rgba(24, 144, 255, 0.15);
+          box-shadow: 0 4px 16px rgba(226, 61, 61, 0.15);
         }
 
         // 移动端优化点击区域
@@ -4602,7 +4602,7 @@ export default {
 
             .status-error {
               background: linear-gradient(135deg, rgba(255, 77, 79, 0.15) 0%, rgba(255, 77, 79, 0.08) 100%);
-              color: #ff4d4f;
+              color: #E23D3D;
               border-color: rgba(255, 77, 79, 0.3);
             }
 
@@ -4665,7 +4665,7 @@ export default {
 
       &:hover {
         border-color: @primary-color;
-        background: linear-gradient(135deg, rgba(24, 144, 255, 0.02) 0%, rgba(24, 144, 255, 0.05) 100%);
+        background: linear-gradient(135deg, rgba(226, 61, 61, 0.02) 0%, rgba(226, 61, 61, 0.05) 100%);
       }
 
       /deep/ .ant-empty-image {
@@ -4774,11 +4774,11 @@ export default {
 
                 &.status-error {
                   background: linear-gradient(135deg, rgba(255, 77, 79, 0.15) 0%, rgba(255, 77, 79, 0.08) 100%);
-                  color: #ff4d4f;
+                  color: #E23D3D;
                   border: 1px solid rgba(255, 77, 79, 0.3);
 
                   .status-dot {
-                    background: #ff4d4f;
+                    background: #E23D3D;
                     animation: none;
                   }
                 }
@@ -5059,14 +5059,14 @@ export default {
         border: 1px solid rgba(255, 255, 255, 0.04);
 
         &:hover {
-          background: linear-gradient(135deg, rgba(24, 144, 255, 0.08) 0%, rgba(24, 144, 255, 0.04) 100%);
-          border-color: rgba(24, 144, 255, 0.2);
+          background: linear-gradient(135deg, rgba(226, 61, 61, 0.08) 0%, rgba(226, 61, 61, 0.04) 100%);
+          border-color: rgba(226, 61, 61, 0.2);
         }
 
         &.active {
-          background: linear-gradient(135deg, rgba(24, 144, 255, 0.12) 0%, rgba(24, 144, 255, 0.06) 100%);
+          background: linear-gradient(135deg, rgba(226, 61, 61, 0.12) 0%, rgba(226, 61, 61, 0.06) 100%);
           border-color: @primary-color;
-          box-shadow: 0 4px 20px rgba(24, 144, 255, 0.2);
+          box-shadow: 0 4px 20px rgba(226, 61, 61, 0.2);
         }
 
         .strategy-name {
@@ -5133,8 +5133,8 @@ export default {
             color: #a0a8b3;
 
             &:hover {
-              background: rgba(24, 144, 255, 0.1);
-              border-color: rgba(24, 144, 255, 0.3);
+              background: rgba(226, 61, 61, 0.1);
+              border-color: rgba(226, 61, 61, 0.3);
             }
           }
         }
@@ -5169,13 +5169,13 @@ export default {
 
               &.ant-tabs-tab-active {
                 .ant-tabs-tab-btn {
-                  color: #1890ff;
+                  color: #E23D3D;
                 }
               }
             }
 
             .ant-tabs-ink-bar {
-              background: linear-gradient(90deg, @primary-color 0%, #40a9ff 100%);
+              background: linear-gradient(90deg, @primary-color 0%, #0F9F6E 100%);
             }
           }
 
@@ -5224,7 +5224,7 @@ export default {
 }
 
 .ai-filter-title .anticon {
-  color: #1890ff;
+  color: #E23D3D;
 }
 
 .ai-filter-hint {
@@ -5353,14 +5353,14 @@ export default {
     justify-content: center;
 
     &:hover {
-      border-color: #1890ff;
-      box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+      border-color: #E23D3D;
+      box-shadow: 0 2px 8px rgba(226, 61, 61, 0.2);
     }
 
     &.selected {
-      border-color: #1890ff;
-      background-color: #e6f7ff;
-      box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+      border-color: #E23D3D;
+      background-color: #FFECEC;
+      box-shadow: 0 2px 8px rgba(226, 61, 61, 0.3);
     }
 
     .strategy-type-content {
@@ -5369,7 +5369,7 @@ export default {
 
       .strategy-type-icon {
         font-size: 48px;
-        color: #1890ff;
+        color: #E23D3D;
         margin-bottom: 16px;
       }
 
@@ -5443,23 +5443,23 @@ export default {
   &.success {
     background-color: #f6ffed;
     border: 1px solid #b7eb8f;
-    color: #52c41a;
+    color: #0F9F6E;
   }
 }
 
 .ip-whitelist-tip {
   margin-top: 12px;
   padding: 12px;
-  background-color: #e6f7ff;
+  background-color: #FFECEC;
   border: 1px solid #91d5ff;
   border-radius: 4px;
   font-size: 13px;
-  color: #1890ff;
+  color: #E23D3D;
   line-height: 1.6;
 
   .anticon {
     margin-right: 6px;
-    color: #1890ff;
+    color: #E23D3D;
   }
 
   .ip-list {
@@ -5478,7 +5478,7 @@ export default {
   &.error {
     background-color: #fff2f0;
     border: 1px solid #ffccc7;
-    color: #ff4d4f;
+    color: #E23D3D;
   }
 }
 
@@ -5495,7 +5495,7 @@ export default {
 }
 
 /deep/ .danger-item {
-  color: #ff4d4f;
+  color: #E23D3D;
 }
 
 // 移动端弹窗样式

@@ -196,7 +196,7 @@ export default {
       return this.settings.theme || this.navTheme || 'light'
     },
     currentPrimaryColor () {
-      return this.settings.primaryColor || this.primaryColor || '#1890FF'
+      return this.settings.primaryColor || this.primaryColor || '#E23D3D'
     },
     currentFixedHeader () {
       return this.settings.fixedHeader !== undefined ? this.settings.fixedHeader : (this.fixedHeader || false)
@@ -327,7 +327,7 @@ export default {
           padding-top: 15px;
           padding-left: 24px;
           height: 100%;
-          color: #1890ff;
+          color: #e23d3d;
           font-size: 14px;
           font-weight: 700;
         }

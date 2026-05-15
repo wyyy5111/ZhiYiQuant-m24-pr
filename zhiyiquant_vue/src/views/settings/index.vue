@@ -79,7 +79,7 @@
                     </a-col>
                   </a-row>
                   <div v-if="openrouterBalance.is_free_tier" class="free-tier-badge">
-                    <a-tag color="blue">Free Tier</a-tag>
+                    <a-tag color="orange">Free Tier</a-tag>
                   </div>
                 </div>
                 <div v-else class="balance-empty">
@@ -449,8 +449,8 @@ export default {
 </script>
 
 <style lang="less" scoped>
-@primary-color: #1890ff;
-@success-color: #52c41a;
+@primary-color: #E23D3D;
+@success-color: #0F9F6E;
 @border-radius: 12px;
 @card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 
@@ -498,7 +498,7 @@ export default {
     margin-bottom: 20px;
 
     .ant-card {
-      background: linear-gradient(135deg, #e6f7ff 0%, #f0f5ff 100%);
+      background: linear-gradient(135deg, #FFECEC 0%, #f0f5ff 100%);
       border: 1px solid #91d5ff;
       border-radius: 8px;
     }
@@ -512,7 +512,7 @@ export default {
       .balance-title {
         font-size: 15px;
         font-weight: 600;
-        color: #1890ff;
+        color: #E23D3D;
       }
     }
 
@@ -635,13 +635,13 @@ export default {
           align-items: center;
           gap: 4px;
           padding: 2px 8px;
-          background: rgba(24, 144, 255, 0.08);
+          background: rgba(226, 61, 61, 0.08);
           border-radius: 4px;
           transition: all 0.2s;
           margin-left: 4px;
 
           &:hover {
-            background: rgba(24, 144, 255, 0.15);
+            background: rgba(226, 61, 61, 0.15);
             color: darken(@primary-color, 10%);
           }
 
@@ -770,11 +770,11 @@ export default {
           }
 
           .api-link {
-            background: rgba(24, 144, 255, 0.15);
+            background: rgba(226, 61, 61, 0.15);
             color: #58a6ff;
 
             &:hover {
-              background: rgba(24, 144, 255, 0.25);
+              background: rgba(226, 61, 61, 0.25);
             }
           }
         }

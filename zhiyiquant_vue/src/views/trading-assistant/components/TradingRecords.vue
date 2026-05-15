@@ -28,7 +28,7 @@
         ${{ parseFloat(text).toFixed(2) }}
       </template>
       <template slot="profit" slot-scope="text, record">
-        <span :style="{ color: text > 0 ? '#52c41a' : text < 0 ? '#f5222d' : '#666' }">
+        <span :style="{ color: text > 0 ? '#E23D3D' : text < 0 ? '#0F9F6E' : '#666' }">
           {{ formatProfit(text, record) }}
         </span>
       </template>
@@ -212,7 +212,7 @@ export default {
         // 新格式 - 做空
         'open_short': 'red',
         'add_short': 'magenta',
-        'close_short': 'blue',
+        'close_short': 'orange',
         'close_short_stop': 'red',
         'close_short_profit': 'cyan'
       }
@@ -293,7 +293,7 @@ export default {
 
 <style lang="less" scoped>
 // 颜色变量
-@primary-color: #1890ff;
+@primary-color: #E23D3D;
 @success-color: #0ecb81;
 @danger-color: #f6465d;
 
@@ -469,10 +469,10 @@ export default {
       border: 1px solid rgba(250, 173, 20, 0.3);
     }
 
-    &[color="blue"] {
-      background: linear-gradient(135deg, rgba(24, 144, 255, 0.15) 0%, rgba(24, 144, 255, 0.08) 100%);
+    &[color="orange"] {
+      background: linear-gradient(135deg, rgba(226, 61, 61, 0.15) 0%, rgba(226, 61, 61, 0.08) 100%);
       color: @primary-color;
-      border: 1px solid rgba(24, 144, 255, 0.3);
+      border: 1px solid rgba(226, 61, 61, 0.3);
     }
   }
 
@@ -496,7 +496,7 @@ export default {
       }
 
       &.ant-pagination-item-active {
-        background: linear-gradient(135deg, @primary-color 0%, #40a9ff 100%);
+        background: linear-gradient(135deg, @primary-color 0%, #0F9F6E 100%);
         border-color: @primary-color;
 
         a {
@@ -736,10 +736,10 @@ body.realdark .trading-records[data-v-8a68b65a] .ant-pagination-item {
   }
 
   &:hover {
-    border-color: #1890ff !important;
+    border-color: #E23D3D !important;
 
     a {
-      color: #1890ff !important;
+      color: #E23D3D !important;
     }
   }
 }
@@ -747,8 +747,8 @@ body.realdark .trading-records[data-v-8a68b65a] .ant-pagination-item {
 .theme-dark .trading-records[data-v-8a68b65a] .ant-pagination-item-active,
 body.dark .trading-records[data-v-8a68b65a] .ant-pagination-item-active,
 body.realdark .trading-records[data-v-8a68b65a] .ant-pagination-item-active {
-  background: #1890ff !important;
-  border-color: #1890ff !important;
+  background: #E23D3D !important;
+  border-color: #E23D3D !important;
 
   a {
     color: #fff !important;
@@ -772,8 +772,8 @@ body.dark .trading-records[data-v-8a68b65a] .ant-pagination-prev:hover .ant-pagi
 body.dark .trading-records[data-v-8a68b65a] .ant-pagination-next:hover .ant-pagination-item-link,
 body.realdark .trading-records[data-v-8a68b65a] .ant-pagination-prev:hover .ant-pagination-item-link,
 body.realdark .trading-records[data-v-8a68b65a] .ant-pagination-next:hover .ant-pagination-item-link {
-  border-color: #1890ff !important;
-  color: #1890ff !important;
+  border-color: #E23D3D !important;
+  color: #E23D3D !important;
 }
 
 // 通用后备选择器
@@ -788,10 +788,10 @@ body.realdark .trading-records[data-v] .ant-pagination-item {
   }
 
   &:hover {
-    border-color: #1890ff !important;
+    border-color: #E23D3D !important;
 
     a {
-      color: #1890ff !important;
+      color: #E23D3D !important;
     }
   }
 }
@@ -799,8 +799,8 @@ body.realdark .trading-records[data-v] .ant-pagination-item {
 .theme-dark .trading-records[data-v] .ant-pagination-item-active,
 body.dark .trading-records[data-v] .ant-pagination-item-active,
 body.realdark .trading-records[data-v] .ant-pagination-item-active {
-  background: #1890ff !important;
-  border-color: #1890ff !important;
+  background: #E23D3D !important;
+  border-color: #E23D3D !important;
 
   a {
     color: #fff !important;
@@ -824,8 +824,8 @@ body.dark .trading-records[data-v] .ant-pagination-prev:hover .ant-pagination-it
 body.dark .trading-records[data-v] .ant-pagination-next:hover .ant-pagination-item-link,
 body.realdark .trading-records[data-v] .ant-pagination-prev:hover .ant-pagination-item-link,
 body.realdark .trading-records[data-v] .ant-pagination-next:hover .ant-pagination-item-link {
-  border-color: #1890ff !important;
-  color: #1890ff !important;
+  border-color: #E23D3D !important;
+  color: #E23D3D !important;
 }
 
 // 暗黑主题滚动条样式
@@ -972,17 +972,17 @@ body.realdark .trading-records[data-v] .ant-table-wrapper {
       }
 
       &:hover {
-        border-color: #1890ff !important;
+        border-color: #E23D3D !important;
 
         a {
-          color: #1890ff !important;
+          color: #E23D3D !important;
         }
       }
     }
 
     .ant-pagination-item-active {
-      background: #1890ff !important;
-      border-color: #1890ff !important;
+      background: #E23D3D !important;
+      border-color: #E23D3D !important;
 
       a {
         color: #fff !important;
@@ -998,8 +998,8 @@ body.realdark .trading-records[data-v] .ant-table-wrapper {
       }
 
       &:hover .ant-pagination-item-link {
-        border-color: #1890ff !important;
-        color: #1890ff !important;
+        border-color: #E23D3D !important;
+        color: #E23D3D !important;
       }
     }
 
@@ -1093,17 +1093,17 @@ body.realdark .trading-records {
       }
 
       &:hover {
-        border-color: #1890ff !important;
+        border-color: #E23D3D !important;
 
         a {
-          color: #1890ff !important;
+          color: #E23D3D !important;
         }
       }
     }
 
     .ant-pagination-item-active {
-      background: #1890ff !important;
-      border-color: #1890ff !important;
+      background: #E23D3D !important;
+      border-color: #E23D3D !important;
 
       a {
         color: #fff !important;
@@ -1119,8 +1119,8 @@ body.realdark .trading-records {
       }
 
       &:hover .ant-pagination-item-link {
-        border-color: #1890ff !important;
-        color: #1890ff !important;
+        border-color: #E23D3D !important;
+        color: #E23D3D !important;
       }
     }
 
@@ -1197,17 +1197,17 @@ body.realdark .trading-records * {
       }
 
       &:hover {
-        border-color: #1890ff !important;
+        border-color: #E23D3D !important;
 
         a {
-          color: #1890ff !important;
+          color: #E23D3D !important;
         }
       }
     }
 
     .ant-pagination-item-active {
-      background: #1890ff !important;
-      border-color: #1890ff !important;
+      background: #E23D3D !important;
+      border-color: #E23D3D !important;
 
       a {
         color: #fff !important;
@@ -1223,8 +1223,8 @@ body.realdark .trading-records * {
       }
 
       &:hover .ant-pagination-item-link {
-        border-color: #1890ff !important;
-        color: #1890ff !important;
+        border-color: #E23D3D !important;
+        color: #E23D3D !important;
       }
     }
 

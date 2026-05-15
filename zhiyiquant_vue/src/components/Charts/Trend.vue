@@ -71,10 +71,10 @@ export default {
       }
 
       &.up {
-        color: #f5222d;
+        color: #E23D3D;
       }
       &.down {
-        color: #52c41a;
+        color: #0F9F6E;
         top: -1px;
       }
     }

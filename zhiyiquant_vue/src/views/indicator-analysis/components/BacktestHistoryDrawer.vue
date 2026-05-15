@@ -47,7 +47,7 @@
         <span>{{ (record.start_date || '') }} ~ {{ (record.end_date || '') }}</span>
       </template>
       <template slot="status" slot-scope="text">
-        <a-tag :color="text === 'success' ? 'green' : text === 'failed' ? 'red' : 'blue'">
+        <a-tag :color="text === 'success' ? 'green' : text === 'failed' ? 'red' : 'orange'">
           {{ text === 'success' ? $t('dashboard.indicator.backtest.historyStatusSuccess') : text === 'failed' ? $t('dashboard.indicator.backtest.historyStatusFailed') : text }}
         </a-tag>
       </template>

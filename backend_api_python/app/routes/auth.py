@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from flask import Blueprint, jsonify, g, request
 
-from app.services.user_service import get_user_service
+from app.services.user_service import get_user_service, normalize_avatar
 from app.utils.auth import generate_token, login_required
 from app.utils.logger import get_logger
 
@@ -18,7 +18,7 @@ def _userinfo_payload(user: dict) -> dict:
         "id": user.get("id"),
         "username": user.get("username"),
         "nickname": user.get("nickname") or user.get("username") or "Owner",
-        "avatar": user.get("avatar") or "/avatar2.jpg",
+        "avatar": normalize_avatar(user.get("avatar")),
         "email": user.get("email") or "",
     }
 
